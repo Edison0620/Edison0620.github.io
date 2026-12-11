@@ -5,7 +5,9 @@
   window.__chubiWidgetLoaded = true;
 
   var STORAGE_KEY = 'chubi_widget_collapsed';
+  var POS_KEY = 'chubi_widget_pos';
   var MIN_DESKTOP_WIDTH = 960;
+  var WIDGET_SIZE = 200;
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return;
@@ -20,19 +22,25 @@
       '  position: fixed;',
       '  right: 84px;',
       '  bottom: 0;',
-      '  width: 200px;',
-      '  height: 200px;',
+      '  width: ' + WIDGET_SIZE + 'px;',
+      '  height: ' + WIDGET_SIZE + 'px;',
       '  z-index: 40;',
       '  pointer-events: auto;',
-      '  transition: opacity 0.35s ease, transform 0.25s ease;',
+      '  user-select: none;',
+      '  -webkit-user-select: none;',
+      '  transition: opacity 0.25s ease;',
       '}',
       '#chubi-widget-wrap.is-loading {',
       '  opacity: 0;',
-      '  transform: translateY(12px);',
+      '}',
+      '#chubi-widget-wrap.is-dragging {',
+      '  transition: none;',
       '}',
       '#chubi-widget-wrap.is-collapsed {',
       '  width: auto;',
       '  height: auto;',
+      '  left: auto !important;',
+      '  top: auto !important;',
       '  right: 84px;',
       '  bottom: 20px;',
       '}',
@@ -42,8 +50,20 @@
       '  border: 0;',
       '  display: block;',
       '  background: transparent;',
+      '  pointer-events: none;',
       '}',
-      '#chubi-widget-wrap.is-collapsed #chubi-widget-frame {',
+      '#chubi-widget-hit {',
+      '  position: absolute;',
+      '  inset: 0;',
+      '  z-index: 1;',
+      '  cursor: grab;',
+      '  touch-action: none;',
+      '}',
+      '#chubi-widget-wrap.is-dragging #chubi-widget-hit {',
+      '  cursor: grabbing;',
+      '}',
+      '#chubi-widget-wrap.is-collapsed #chubi-widget-frame,',
+      '#chubi-widget-wrap.is-collapsed #chubi-widget-hit {',
       '  display: none;',
       '}',
       '#chubi-widget-close {',
@@ -83,23 +103,27 @@
       '  color: #fff;',
       '  backdrop-filter: blur(8px);',
       '  -webkit-backdrop-filter: blur(8px);',
-      '  padding: 6px 11px;',
-      '  font-size: 13px;',
+      '  padding: 6px 12px;',
+      '  font-size: 12px;',
       '  cursor: pointer;',
       '  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);',
       '}',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-restore {',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  gap: 5px;',
       '}',
       '@media (max-width: 959px) {',
       '  #chubi-widget-wrap { display: none !important; }',
-      '}',
-      'html.clawd-effects-active #chubi-widget-wrap,',
-      'html.clawd-effects-active #chubi-widget-wrap * { cursor: pointer !important; }'
+      '}'
     ].join('\n');
     document.head.appendChild(style);
+  }
+
+  function applyPosition(wrap, left, top) {
+    wrap.style.left = Math.round(left) + 'px';
+    wrap.style.top = Math.round(top) + 'px';
+    wrap.style.right = 'auto';
+    wrap.style.bottom = 'auto';
   }
 
   function mount() {
@@ -114,28 +138,34 @@
     wrap.setAttribute('data-clawd-ignore', 'true');
     wrap.setAttribute('data-site-effects-ignore', 'true');
 
+    var hit = document.createElement('div');
+    hit.id = 'chubi-widget-hit';
+
     var closeBtn = document.createElement('button');
     closeBtn.id = 'chubi-widget-close';
     closeBtn.type = 'button';
-    closeBtn.title = '收起荒野大啾比';
     closeBtn.setAttribute('aria-label', '收起荒野大啾比');
     closeBtn.textContent = '×';
 
     var restoreBtn = document.createElement('button');
     restoreBtn.id = 'chubi-widget-restore';
     restoreBtn.type = 'button';
-    restoreBtn.title = '展开荒野大啾比';
     restoreBtn.textContent = '大啾比';
 
     var frame = document.createElement('iframe');
     frame.id = 'chubi-widget-frame';
     frame.title = '荒野大啾比 2.5D 挂件';
     frame.setAttribute('allowtransparency', 'true');
-    frame.setAttribute('loading', 'lazy');
 
     var collapsed = false;
     try {
       collapsed = localStorage.getItem(STORAGE_KEY) === '1';
+      var saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
+        var maxX = Math.max(0, window.innerWidth - 40);
+        var maxY = Math.max(0, window.innerHeight - 40);
+        applyPosition(wrap, Math.min(Math.max(-WIDGET_SIZE + 40, saved.x), maxX), Math.min(Math.max(-WIDGET_SIZE + 40, saved.y), maxY));
+      }
     } catch (_) {}
 
     function ensureFrameLoaded() {
@@ -157,13 +187,72 @@
       } catch (_) {}
     }
 
-    closeBtn.addEventListener('click', function () {
+    closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
       setCollapsed(true);
     });
     restoreBtn.addEventListener('click', function () {
       setCollapsed(false);
     });
 
+    // Full-viewport unrestricted dragging + body-part click detection (parent stays in control -> clawd never freezes!)
+    var dragState = null;
+    hit.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var rect = wrap.getBoundingClientRect();
+      dragState = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origLeft: rect.left,
+        origTop: rect.top,
+        moved: false
+      };
+      try { hit.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    hit.addEventListener('pointermove', function (e) {
+      if (!dragState || e.pointerId !== dragState.id) return;
+      var dx = e.clientX - dragState.startX;
+      var dy = e.clientY - dragState.startY;
+      if (!dragState.moved && Math.hypot(dx, dy) > 6) {
+        dragState.moved = true;
+        wrap.classList.add('is-dragging');
+      }
+      if (dragState.moved) {
+        applyPosition(wrap, dragState.origLeft + dx, dragState.origTop + dy);
+      }
+    });
+
+    function finishDrag(e) {
+      if (!dragState || e.pointerId !== dragState.id) return;
+      var st = dragState;
+      dragState = null;
+      wrap.classList.remove('is-dragging');
+      try { hit.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      if (st.moved) {
+        var rect = wrap.getBoundingClientRect();
+        try {
+          localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(rect.left), y: Math.round(rect.top) }));
+        } catch (_) {}
+      } else if (frame.contentWindow) {
+        var r = wrap.getBoundingClientRect();
+        frame.contentWindow.postMessage(
+          {
+            type: 'chubi-click',
+            u: (e.clientX - r.left) / Math.max(1, r.width),
+            v: (e.clientY - r.top) / Math.max(1, r.height)
+          },
+          '*'
+        );
+      }
+    }
+
+    hit.addEventListener('pointerup', finishDrag);
+    hit.addEventListener('pointercancel', finishDrag);
+
+    wrap.appendChild(hit);
     wrap.appendChild(closeBtn);
     wrap.appendChild(restoreBtn);
     wrap.appendChild(frame);
@@ -176,7 +265,6 @@
       ensureFrameLoaded();
     }
 
-    // Fade in once WebGL stage finishes loading
     window.addEventListener('message', function (event) {
       if (event.source !== frame.contentWindow) return;
       if (event.data && event.data.type === 'chubi-ready') {
@@ -213,17 +301,9 @@
     );
   }
 
-  function scheduleMount() {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(mount, { timeout: 1500 });
-    } else {
-      window.setTimeout(mount, 400);
-    }
-  }
-
-  if (document.readyState === 'complete') {
-    scheduleMount();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
   } else {
-    window.addEventListener('load', scheduleMount, { once: true });
+    mount();
   }
 })();
