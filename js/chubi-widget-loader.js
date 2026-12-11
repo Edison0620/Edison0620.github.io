@@ -6,8 +6,13 @@
 
   var STORAGE_KEY = 'chubi_widget_collapsed';
   var POS_KEY = 'chubi_widget_pos';
+  var WARM_KEY = 'chubi_widget_warm';
   var MIN_DESKTOP_WIDTH = 960;
   var WIDGET_SIZE = 200;
+  var isWarm = false;
+  try {
+    isWarm = sessionStorage.getItem(WARM_KEY) === '1';
+  } catch (_) {}
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return;
@@ -134,7 +139,7 @@
 
     var wrap = document.createElement('div');
     wrap.id = 'chubi-widget-wrap';
-    wrap.className = 'is-loading';
+    if (!isWarm) wrap.className = 'is-loading';
     wrap.setAttribute('data-clawd-ignore', 'true');
     wrap.setAttribute('data-site-effects-ignore', 'true');
 
@@ -269,6 +274,7 @@
       if (event.source !== frame.contentWindow) return;
       if (event.data && event.data.type === 'chubi-ready') {
         wrap.classList.remove('is-loading');
+        try { sessionStorage.setItem(WARM_KEY, '1'); } catch (_) {}
       }
     });
 
@@ -301,9 +307,23 @@
     );
   }
 
+  function scheduleMount() {
+    if (isWarm) {
+      // Warm cache: mount immediately on cross-page navigation with zero fade delay
+      mount();
+    } else if (document.readyState === 'complete') {
+      window.setTimeout(mount, 120);
+    } else {
+      // Cold first visit: wait for main page load to finish so tab spinner never stalls
+      window.addEventListener('load', function () {
+        window.setTimeout(mount, 120);
+      }, { once: true });
+    }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
+    document.addEventListener('DOMContentLoaded', scheduleMount, { once: true });
   } else {
-    mount();
+    scheduleMount();
   }
 })();
