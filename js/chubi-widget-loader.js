@@ -18,11 +18,11 @@
     style.textContent = [
       '#chubi-widget-wrap {',
       '  position: fixed;',
-      '  right: 12px;',
+      '  right: 84px;',
       '  bottom: 0;',
-      '  width: 220px;',
-      '  height: 220px;',
-      '  z-index: 90;',
+      '  width: 200px;',
+      '  height: 200px;',
+      '  z-index: 40;',
       '  pointer-events: auto;',
       '  transition: opacity 0.35s ease, transform 0.25s ease;',
       '}',
@@ -33,8 +33,8 @@
       '#chubi-widget-wrap.is-collapsed {',
       '  width: auto;',
       '  height: auto;',
-      '  right: 16px;',
-      '  bottom: 16px;',
+      '  right: 84px;',
+      '  bottom: 20px;',
       '}',
       '#chubi-widget-frame {',
       '  width: 100%;',
@@ -125,7 +125,7 @@
     restoreBtn.id = 'chubi-widget-restore';
     restoreBtn.type = 'button';
     restoreBtn.title = '展开荒野大啾比';
-    restoreBtn.textContent = '🤠 大啾比';
+    restoreBtn.textContent = '大啾比';
 
     var frame = document.createElement('iframe');
     frame.id = 'chubi-widget-frame';
