@@ -170,20 +170,30 @@
       '}',
       '#chubi-widget-restore {',
       '  display: none;',
-      '  border: 1px solid rgba(128, 128, 128, 0.28);',
+      '  width: 38px;',
+      '  height: 38px;',
+      '  padding: 0;',
+      '  border: 1.5px solid #c99755;',
       '  border-radius: 999px;',
-      '  background: rgba(24, 24, 28, 0.78);',
-      '  color: #fff;',
-      '  backdrop-filter: blur(8px);',
-      '  -webkit-backdrop-filter: blur(8px);',
-      '  padding: 6px 12px;',
-      '  font-size: 12px;',
+      '  background: rgba(32, 22, 16, 0.9);',
+      '  box-shadow: 0 2px 0 rgba(18, 12, 8, 0.85), 0 4px 12px rgba(0, 0, 0, 0.2);',
       '  cursor: pointer;',
-      '  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);',
+      '  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;',
+      '}',
+      '#chubi-widget-restore:hover {',
+      '  transform: translateY(-2px) scale(1.06);',
+      '  border-color: #f0c25b;',
+      '  background: rgba(44, 30, 20, 0.96);',
+      '}',
+      '#chubi-widget-restore svg {',
+      '  width: 22px;',
+      '  height: 22px;',
+      '  display: block;',
       '}',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-restore {',
       '  display: inline-flex;',
       '  align-items: center;',
+      '  justify-content: center;',
       '}',
       '@media (max-width: 1199px) {',
       '  #chubi-widget-wrap:not(.is-collapsed) { width: 148px; height: 148px; left: calc(100vw - 160px); }',
@@ -238,20 +248,30 @@
     var hit = document.createElement('div');
     hit.id = 'chubi-widget-hit';
 
+    var BULLET_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<g transform="rotate(-35 12 12)">' +
+      '<path d="M5 10.2h8.2c2.5 0 5.4.8 6.4 1.8-1 1-3.9 1.8-6.4 1.8H5z" fill="#e6ad49" stroke="#1b120d" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<rect x="4" y="9.4" width="2.2" height="5.2" rx="0.6" fill="#c98834" stroke="#1b120d" stroke-width="1.3"/>' +
+      '<line x1="12.6" y1="10.3" x2="12.6" y2="13.7" stroke="#1b120d" stroke-width="1.2"/>' +
+      '<path d="M7 11.2h6.8" stroke="#fff0b8" stroke-width="1.1" stroke-linecap="round"/>' +
+      '</g>' +
+      '</svg>';
+
     var closeBtn = document.createElement('button');
     closeBtn.id = 'chubi-widget-close';
     closeBtn.type = 'button';
-    closeBtn.setAttribute('aria-label', '收起荒野大啾比');
+    closeBtn.setAttribute('aria-label', '收起牛仔挂件');
     closeBtn.textContent = '×';
 
     var restoreBtn = document.createElement('button');
     restoreBtn.id = 'chubi-widget-restore';
     restoreBtn.type = 'button';
-    restoreBtn.textContent = '大啾比';
+    restoreBtn.setAttribute('aria-label', '展开牛仔挂件');
+    restoreBtn.innerHTML = BULLET_SVG;
 
     var frame = document.createElement('iframe');
     frame.id = 'chubi-widget-frame';
-    frame.title = '荒野大啾比 2.5D 挂件';
+    frame.title = '西部牛仔 2.5D 挂件';
     frame.setAttribute('allowtransparency', 'true');
 
     var collapsed = false;
