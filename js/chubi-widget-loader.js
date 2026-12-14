@@ -60,7 +60,7 @@
       '#chubi-widget-loading {',
       '  position: absolute;',
       '  left: 50%;',
-      '  bottom: 10px;',
+      '  bottom: -26px;',
       '  transform: translateX(-50%);',
       '  z-index: 2;',
       '  display: inline-flex;',
