@@ -46,10 +46,56 @@
       '  object-fit: contain;',
       '  pointer-events: none;',
       '  display: block;',
-      '  transition: opacity 0.15s ease;',
+      '  animation: chubi-poster-pulse 1.4s ease-in-out infinite;',
+      '  transition: opacity 0.18s ease;',
+      '}',
+      '@keyframes chubi-poster-pulse {',
+      '  0%, 100% { opacity: 0.68; }',
+      '  50% { opacity: 0.92; }',
       '}',
       '#chubi-widget-wrap.is-live #chubi-widget-poster {',
       '  opacity: 0;',
+      '  animation: none;',
+      '}',
+      '#chubi-widget-loading {',
+      '  position: absolute;',
+      '  left: 50%;',
+      '  bottom: 10px;',
+      '  transform: translateX(-50%);',
+      '  z-index: 2;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 5px;',
+      '  padding: 3px 9px;',
+      '  border-radius: 999px;',
+      '  background: rgba(20, 20, 24, 0.72);',
+      '  border: 1px solid rgba(255, 255, 255, 0.18);',
+      '  color: #f3f3f3;',
+      '  font-size: 11px;',
+      '  line-height: 1.2;',
+      '  white-space: nowrap;',
+      '  backdrop-filter: blur(6px);',
+      '  -webkit-backdrop-filter: blur(6px);',
+      '  pointer-events: none;',
+      '  transition: opacity 0.2s ease, transform 0.2s ease;',
+      '}',
+      '#chubi-widget-loading::before {',
+      '  content: "";',
+      '  width: 9px;',
+      '  height: 9px;',
+      '  border-radius: 50%;',
+      '  border: 1.5px solid rgba(255, 255, 255, 0.28);',
+      '  border-top-color: #ffffff;',
+      '  animation: chubi-spin 0.75s linear infinite;',
+      '}',
+      '@keyframes chubi-spin {',
+      '  to { transform: rotate(360deg); }',
+      '}',
+      '#chubi-widget-wrap.is-live #chubi-widget-loading,',
+      '#chubi-widget-wrap.is-collapsed #chubi-widget-loading {',
+      '  opacity: 0;',
+      '  transform: translateX(-50%) translateY(4px);',
+      '  pointer-events: none;',
       '}',
       '#chubi-widget-frame {',
       '  position: absolute;',
@@ -70,8 +116,11 @@
       '  position: absolute;',
       '  inset: 0;',
       '  z-index: 1;',
-      '  cursor: grab;',
+      '  cursor: progress;',
       '  touch-action: none;',
+      '}',
+      '#chubi-widget-wrap.is-live #chubi-widget-hit {',
+      '  cursor: grab;',
       '}',
       '#chubi-widget-wrap.is-dragging #chubi-widget-hit {',
       '  cursor: grabbing;',
@@ -158,6 +207,10 @@
     poster.decoding = 'sync';
     poster.src = POSTER_SRC;
 
+    var loadingBadge = document.createElement('div');
+    loadingBadge.id = 'chubi-widget-loading';
+    loadingBadge.textContent = '加载中…';
+
     var hit = document.createElement('div');
     hit.id = 'chubi-widget-hit';
 
@@ -211,6 +264,9 @@
       setCollapsed(false);
     });
 
+    var isLive = false;
+    var queuedClick = null;
+
     var dragState = null;
     hit.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
@@ -251,16 +307,18 @@
         try {
           localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(rect.left), y: Math.round(rect.top) }));
         } catch (_) {}
-      } else if (frame.contentWindow) {
+      } else {
         var r = wrap.getBoundingClientRect();
-        frame.contentWindow.postMessage(
-          {
-            type: 'chubi-click',
-            u: (e.clientX - r.left) / Math.max(1, r.width),
-            v: (e.clientY - r.top) / Math.max(1, r.height)
-          },
-          '*'
-        );
+        var clickMsg = {
+          type: 'chubi-click',
+          u: (e.clientX - r.left) / Math.max(1, r.width),
+          v: (e.clientY - r.top) / Math.max(1, r.height)
+        };
+        if (isLive && frame.contentWindow) {
+          frame.contentWindow.postMessage(clickMsg, '*');
+        } else {
+          queuedClick = clickMsg;
+        }
       }
     }
 
@@ -270,6 +328,7 @@
     wrap.appendChild(poster);
     wrap.appendChild(frame);
     wrap.appendChild(hit);
+    wrap.appendChild(loadingBadge);
     wrap.appendChild(closeBtn);
     wrap.appendChild(restoreBtn);
     document.body.appendChild(wrap);
@@ -284,7 +343,12 @@
     window.addEventListener('message', function (event) {
       if (event.source !== frame.contentWindow) return;
       if (event.data && event.data.type === 'chubi-ready') {
+        isLive = true;
         wrap.classList.add('is-live');
+        if (queuedClick && frame.contentWindow) {
+          frame.contentWindow.postMessage(queuedClick, '*');
+          queuedClick = null;
+        }
       }
     });
 
