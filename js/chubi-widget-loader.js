@@ -62,22 +62,22 @@
       '#chubi-widget-loading {',
       '  position: absolute;',
       '  left: 50%;',
-      '  bottom: -24px;',
+      '  bottom: -10px;',
       '  transform: translateX(-50%);',
       '  z-index: 2;',
       '  display: inline-flex;',
       '  align-items: center;',
       '  justify-content: center;',
+      '  color: var(--ink-secondary, #6b6560);',
       '  pointer-events: none;',
-      '  opacity: 0.88;',
-      '  transition: opacity 0.22s ease, transform 0.22s ease;',
+      '  opacity: 0.5;',
+      '  transition: opacity 0.2s ease, transform 0.2s ease;',
       '}',
       '#chubi-widget-loading .chubi-cylinder {',
-      '  width: 20px;',
-      '  height: 20px;',
+      '  width: 14px;',
+      '  height: 14px;',
       '  display: block;',
-      '  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));',
-      '  animation: chubi-cylinder-spin 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;',
+      '  animation: chubi-cylinder-spin 1.4s linear infinite;',
       '}',
       '@keyframes chubi-cylinder-spin {',
       '  from { transform: rotate(0deg); }',
@@ -153,24 +153,24 @@
       '}',
       '#chubi-widget-restore {',
       '  display: none;',
-      '  width: 38px;',
-      '  height: 38px;',
+      '  width: 36px;',
+      '  height: 36px;',
       '  padding: 0;',
-      '  border: 1.5px solid #c99755;',
+      '  border: 1px solid var(--hairline, rgba(28, 25, 23, 0.16));',
       '  border-radius: 999px;',
-      '  background: rgba(32, 22, 16, 0.9);',
-      '  box-shadow: 0 2px 0 rgba(18, 12, 8, 0.85), 0 4px 12px rgba(0, 0, 0, 0.2);',
+      '  background: var(--paper, #faf9f5);',
+      '  color: var(--ink, #1c1917);',
       '  cursor: pointer;',
-      '  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;',
+      '  transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;',
       '}',
       '#chubi-widget-restore:hover {',
-      '  transform: translateY(-2px) scale(1.06);',
-      '  border-color: #f0c25b;',
-      '  background: rgba(44, 30, 20, 0.96);',
+      '  color: var(--accent, #c84b31);',
+      '  border-color: var(--accent, #c84b31);',
+      '  transform: translateY(-1px);',
       '}',
       '#chubi-widget-restore svg {',
-      '  width: 22px;',
-      '  height: 22px;',
+      '  width: 18px;',
+      '  height: 18px;',
       '  display: block;',
       '}',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-restore {',
@@ -213,15 +213,15 @@
     poster.decoding = 'sync';
     poster.src = POSTER_SRC;
 
-    var CYLINDER_SVG = '<svg class="chubi-cylinder" viewBox="0 0 24 24" aria-hidden="true">' +
-      '<circle cx="12" cy="12" r="10" fill="#463124" stroke="#d8a962" stroke-width="1.8"/>' +
-      '<circle cx="12" cy="12" r="2.2" fill="#d8a962"/>' +
-      '<circle cx="12" cy="6.2" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
-      '<circle cx="17" cy="9.1" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
-      '<circle cx="17" cy="14.9" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
-      '<circle cx="12" cy="17.8" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
-      '<circle cx="7" cy="14.9" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
-      '<circle cx="7" cy="9.1" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
+    var CYLINDER_SVG = '<svg class="chubi-cylinder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9.5"/>' +
+      '<circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>' +
+      '<circle cx="12" cy="6.6" r="1.7"/>' +
+      '<circle cx="16.7" cy="9.3" r="1.7"/>' +
+      '<circle cx="16.7" cy="14.7" r="1.7"/>' +
+      '<circle cx="12" cy="17.4" r="1.7"/>' +
+      '<circle cx="7.3" cy="14.7" r="1.7"/>' +
+      '<circle cx="7.3" cy="9.3" r="1.7"/>' +
       '</svg>';
 
     var loadingBadge = document.createElement('div');
@@ -232,12 +232,11 @@
     var hit = document.createElement('div');
     hit.id = 'chubi-widget-hit';
 
-    var BULLET_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    var BULLET_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<g transform="rotate(-35 12 12)">' +
-      '<path d="M5 10.2h8.2c2.5 0 5.4.8 6.4 1.8-1 1-3.9 1.8-6.4 1.8H5z" fill="#e6ad49" stroke="#1b120d" stroke-width="1.5" stroke-linejoin="round"/>' +
-      '<rect x="4" y="9.4" width="2.2" height="5.2" rx="0.6" fill="#c98834" stroke="#1b120d" stroke-width="1.3"/>' +
-      '<line x1="12.6" y1="10.3" x2="12.6" y2="13.7" stroke="#1b120d" stroke-width="1.2"/>' +
-      '<path d="M7 11.2h6.8" stroke="#fff0b8" stroke-width="1.1" stroke-linecap="round"/>' +
+      '<path d="M5.5 9.8h7.8c2.4 0 5.1.8 6.2 2.2-1.1 1.4-3.8 2.2-6.2 2.2H5.5z"/>' +
+      '<path d="M4.2 9.2v5.6"/>' +
+      '<path d="M12.4 9.9v4.2"/>' +
       '</g>' +
       '</svg>';
 
