@@ -130,8 +130,7 @@
       '@media (max-width: 959px) {',
       '  #chubi-widget-wrap { display: none !important; }',
       '}'
-    ].join('
-');
+    ].join('\n');
     document.head.appendChild(style);
   }
 
