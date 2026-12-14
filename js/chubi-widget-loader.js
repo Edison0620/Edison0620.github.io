@@ -62,38 +62,45 @@
       '#chubi-widget-loading {',
       '  position: absolute;',
       '  left: 50%;',
-      '  bottom: -26px;',
+      '  bottom: -28px;',
       '  transform: translateX(-50%);',
       '  z-index: 2;',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  gap: 5px;',
-      '  padding: 3px 9px;',
-      '  border-radius: 999px;',
-      '  background: rgba(20, 20, 24, 0.72);',
-      '  border: 1px solid rgba(255, 255, 255, 0.18);',
-      '  color: #f3f3f3;',
+      '  gap: 6px;',
+      '  padding: 3px 10px 3px 7px;',
+      '  border-radius: 6px;',
+      '  background: rgba(32, 22, 16, 0.9);',
+      '  border: 1.5px solid #c99755;',
+      '  box-shadow: 0 2px 0 rgba(18, 12, 8, 0.85);',
+      '  color: #f6e7cc;',
       '  font-size: 11px;',
-      '  line-height: 1.2;',
+      '  font-weight: 600;',
+      '  letter-spacing: 0.06em;',
+      '  line-height: 1.25;',
       '  white-space: nowrap;',
-      '  backdrop-filter: blur(6px);',
-      '  -webkit-backdrop-filter: blur(6px);',
       '  pointer-events: none;',
-      '  transition: opacity 0.2s ease, transform 0.2s ease;',
+      '  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.2s ease;',
       '}',
-      '#chubi-widget-loading::before {',
-      '  content: "";',
-      '  width: 9px;',
-      '  height: 9px;',
-      '  border-radius: 50%;',
-      '  border: 1.5px solid rgba(255, 255, 255, 0.28);',
-      '  border-top-color: #ffffff;',
-      '  animation: chubi-spin 0.75s linear infinite;',
+      '#chubi-widget-loading .chubi-cylinder {',
+      '  width: 14px;',
+      '  height: 14px;',
+      '  flex: 0 0 14px;',
+      '  display: block;',
+      '  animation: chubi-cylinder-spin 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;',
       '}',
-      '@keyframes chubi-spin {',
+      '#chubi-widget-loading.is-ready {',
+      '  border-color: #f0c25b;',
+      '  color: #ffe28a;',
+      '}',
+      '#chubi-widget-loading.is-ready .chubi-cylinder {',
+      '  animation: none;',
+      '}',
+      '@keyframes chubi-cylinder-spin {',
+      '  from { transform: rotate(0deg); }',
       '  to { transform: rotate(360deg); }',
       '}',
-      '#chubi-widget-wrap.is-live #chubi-widget-loading,',
+      '#chubi-widget-loading.is-done,',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-loading {',
       '  opacity: 0;',
       '  transform: translateX(-50%) translateY(4px);',
@@ -213,9 +220,20 @@
     poster.decoding = 'sync';
     poster.src = POSTER_SRC;
 
+    var CYLINDER_SVG = '<svg class="chubi-cylinder" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="10" fill="#463124" stroke="#d8a962" stroke-width="1.8"/>' +
+      '<circle cx="12" cy="12" r="2.2" fill="#d8a962"/>' +
+      '<circle cx="12" cy="6.2" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
+      '<circle cx="17" cy="9.1" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
+      '<circle cx="17" cy="14.9" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
+      '<circle cx="12" cy="17.8" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
+      '<circle cx="7" cy="14.9" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
+      '<circle cx="7" cy="9.1" r="2.2" fill="#f3c567" stroke="#1e140e" stroke-width="1"/>' +
+      '</svg>';
+
     var loadingBadge = document.createElement('div');
     loadingBadge.id = 'chubi-widget-loading';
-    loadingBadge.textContent = '加载中…';
+    loadingBadge.innerHTML = CYLINDER_SVG + '<span>装弹中…</span>';
 
     var hit = document.createElement('div');
     hit.id = 'chubi-widget-hit';
@@ -351,6 +369,11 @@
       if (event.data && event.data.type === 'chubi-ready') {
         isLive = true;
         wrap.classList.add('is-live');
+        loadingBadge.classList.add('is-ready');
+        loadingBadge.innerHTML = '<span>★ 已上膛</span>';
+        window.setTimeout(function () {
+          loadingBadge.classList.add('is-done');
+        }, 550);
         if (queuedClick && frame.contentWindow) {
           frame.contentWindow.postMessage(queuedClick, '*');
           queuedClick = null;
