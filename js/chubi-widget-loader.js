@@ -62,48 +62,31 @@
       '#chubi-widget-loading {',
       '  position: absolute;',
       '  left: 50%;',
-      '  bottom: -28px;',
+      '  bottom: -24px;',
       '  transform: translateX(-50%);',
       '  z-index: 2;',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  gap: 6px;',
-      '  padding: 3px 10px 3px 7px;',
-      '  border-radius: 6px;',
-      '  background: rgba(32, 22, 16, 0.9);',
-      '  border: 1.5px solid #c99755;',
-      '  box-shadow: 0 2px 0 rgba(18, 12, 8, 0.85);',
-      '  color: #f6e7cc;',
-      '  font-size: 11px;',
-      '  font-weight: 600;',
-      '  letter-spacing: 0.06em;',
-      '  line-height: 1.25;',
-      '  white-space: nowrap;',
+      '  justify-content: center;',
       '  pointer-events: none;',
-      '  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.2s ease;',
+      '  opacity: 0.88;',
+      '  transition: opacity 0.22s ease, transform 0.22s ease;',
       '}',
       '#chubi-widget-loading .chubi-cylinder {',
-      '  width: 14px;',
-      '  height: 14px;',
-      '  flex: 0 0 14px;',
+      '  width: 20px;',
+      '  height: 20px;',
       '  display: block;',
-      '  animation: chubi-cylinder-spin 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;',
-      '}',
-      '#chubi-widget-loading.is-ready {',
-      '  border-color: #f0c25b;',
-      '  color: #ffe28a;',
-      '}',
-      '#chubi-widget-loading.is-ready .chubi-cylinder {',
-      '  animation: none;',
+      '  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));',
+      '  animation: chubi-cylinder-spin 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;',
       '}',
       '@keyframes chubi-cylinder-spin {',
       '  from { transform: rotate(0deg); }',
       '  to { transform: rotate(360deg); }',
       '}',
-      '#chubi-widget-loading.is-done,',
+      '#chubi-widget-wrap.is-live #chubi-widget-loading,',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-loading {',
       '  opacity: 0;',
-      '  transform: translateX(-50%) translateY(4px);',
+      '  transform: translateX(-50%) scale(0.85);',
       '  pointer-events: none;',
       '}',
       '#chubi-widget-frame {',
@@ -243,7 +226,8 @@
 
     var loadingBadge = document.createElement('div');
     loadingBadge.id = 'chubi-widget-loading';
-    loadingBadge.innerHTML = CYLINDER_SVG + '<span>装弹中…</span>';
+    loadingBadge.setAttribute('aria-label', '加载中');
+    loadingBadge.innerHTML = CYLINDER_SVG;
 
     var hit = document.createElement('div');
     hit.id = 'chubi-widget-hit';
@@ -389,11 +373,6 @@
       if (event.data && event.data.type === 'chubi-ready') {
         isLive = true;
         wrap.classList.add('is-live');
-        loadingBadge.classList.add('is-ready');
-        loadingBadge.innerHTML = '<span>★ 已上膛</span>';
-        window.setTimeout(function () {
-          loadingBadge.classList.add('is-done');
-        }, 550);
         if (queuedClick && frame.contentWindow) {
           frame.contentWindow.postMessage(queuedClick, '*');
           queuedClick = null;
