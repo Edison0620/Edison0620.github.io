@@ -38,7 +38,7 @@
       '  top: auto !important;',
       '  transform: none !important;',
       '  right: 24px;',
-      '  bottom: 84px;',
+      '  bottom: 80px;',
       '}',
       '#chubi-widget-poster {',
       '  position: absolute;',
@@ -48,46 +48,13 @@
       '  object-fit: contain;',
       '  pointer-events: none;',
       '  display: block;',
-      '  animation: chubi-poster-pulse 1.4s ease-in-out infinite;',
-      '  transition: opacity 0.18s ease;',
-      '}',
-      '@keyframes chubi-poster-pulse {',
-      '  0%, 100% { opacity: 0.68; }',
-      '  50% { opacity: 0.92; }',
+      '  opacity: 0.45;',
+      '  filter: grayscale(0.75);',
+      '  transition: opacity 0.28s ease, filter 0.28s ease;',
       '}',
       '#chubi-widget-wrap.is-live #chubi-widget-poster {',
       '  opacity: 0;',
-      '  animation: none;',
-      '}',
-      '#chubi-widget-loading {',
-      '  position: absolute;',
-      '  left: 50%;',
-      '  bottom: -10px;',
-      '  transform: translateX(-50%);',
-      '  z-index: 2;',
-      '  display: inline-flex;',
-      '  align-items: center;',
-      '  justify-content: center;',
-      '  color: var(--ink-secondary, #6b6560);',
-      '  pointer-events: none;',
-      '  opacity: 0.5;',
-      '  transition: opacity 0.2s ease, transform 0.2s ease;',
-      '}',
-      '#chubi-widget-loading .chubi-cylinder {',
-      '  width: 14px;',
-      '  height: 14px;',
-      '  display: block;',
-      '  animation: chubi-cylinder-spin 1.4s linear infinite;',
-      '}',
-      '@keyframes chubi-cylinder-spin {',
-      '  from { transform: rotate(0deg); }',
-      '  to { transform: rotate(360deg); }',
-      '}',
-      '#chubi-widget-wrap.is-live #chubi-widget-loading,',
-      '#chubi-widget-wrap.is-collapsed #chubi-widget-loading {',
-      '  opacity: 0;',
-      '  transform: translateX(-50%) scale(0.85);',
-      '  pointer-events: none;',
+      '  filter: none;',
       '}',
       '#chubi-widget-frame {',
       '  position: absolute;',
@@ -124,49 +91,48 @@
       '}',
       '#chubi-widget-close {',
       '  position: absolute;',
-      '  top: 6px;',
-      '  right: 6px;',
+      '  top: 4px;',
+      '  right: 4px;',
       '  width: 22px;',
       '  height: 22px;',
-      '  border: 1px solid rgba(255, 255, 255, 0.22);',
-      '  border-radius: 999px;',
-      '  background: rgba(20, 20, 24, 0.65);',
-      '  color: #f3f3f3;',
+      '  border: 1px solid var(--hairline, rgba(28, 25, 23, 0.16));',
+      '  border-radius: 2px;',
+      '  background: var(--bg-surface, #faf9f5);',
+      '  box-shadow: 0 1px 3px var(--control-shadow, rgba(0, 0, 0, 0.08));',
+      '  color: var(--ink-secondary, #6b6560);',
       '  font-size: 13px;',
       '  line-height: 20px;',
       '  text-align: center;',
       '  padding: 0;',
       '  cursor: pointer;',
       '  opacity: 0;',
-      '  transition: opacity 0.2s ease, transform 0.15s ease;',
+      '  transition: opacity 0.2s ease, color 0.15s ease;',
       '  z-index: 2;',
       '}',
       '#chubi-widget-wrap:hover #chubi-widget-close {',
       '  opacity: 1;',
       '}',
       '#chubi-widget-close:hover {',
-      '  transform: scale(1.08);',
-      '  background: rgba(20, 20, 24, 0.88);',
+      '  color: var(--accent, #c84b31);',
       '}',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-close {',
       '  display: none;',
       '}',
       '#chubi-widget-restore {',
       '  display: none;',
-      '  width: 36px;',
-      '  height: 36px;',
+      '  width: 44px;',
+      '  height: 44px;',
       '  padding: 0;',
       '  border: 1px solid var(--hairline, rgba(28, 25, 23, 0.16));',
-      '  border-radius: 999px;',
-      '  background: var(--paper, #faf9f5);',
-      '  color: var(--ink, #1c1917);',
+      '  border-radius: 2px;',
+      '  background: var(--bg-surface, #faf9f5);',
+      '  box-shadow: 0 1px 3px var(--control-shadow, rgba(0, 0, 0, 0.08));',
+      '  color: var(--ink-secondary, #6b6560);',
       '  cursor: pointer;',
-      '  transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;',
+      '  transition: color 0.15s ease;',
       '}',
       '#chubi-widget-restore:hover {',
       '  color: var(--accent, #c84b31);',
-      '  border-color: var(--accent, #c84b31);',
-      '  transform: translateY(-1px);',
       '}',
       '#chubi-widget-restore svg {',
       '  width: 18px;',
@@ -174,9 +140,8 @@
       '  display: block;',
       '}',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-restore {',
-      '  display: inline-flex;',
-      '  align-items: center;',
-      '  justify-content: center;',
+      '  display: grid;',
+      '  place-items: center;',
       '}',
       '@media (max-width: 1199px) {',
       '  #chubi-widget-wrap:not(.is-collapsed) { width: 148px; height: 148px; left: calc(100vw - 160px); }',
@@ -212,22 +177,6 @@
     poster.alt = '';
     poster.decoding = 'sync';
     poster.src = POSTER_SRC;
-
-    var CYLINDER_SVG = '<svg class="chubi-cylinder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
-      '<circle cx="12" cy="12" r="9.5"/>' +
-      '<circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>' +
-      '<circle cx="12" cy="6.6" r="1.7"/>' +
-      '<circle cx="16.7" cy="9.3" r="1.7"/>' +
-      '<circle cx="16.7" cy="14.7" r="1.7"/>' +
-      '<circle cx="12" cy="17.4" r="1.7"/>' +
-      '<circle cx="7.3" cy="14.7" r="1.7"/>' +
-      '<circle cx="7.3" cy="9.3" r="1.7"/>' +
-      '</svg>';
-
-    var loadingBadge = document.createElement('div');
-    loadingBadge.id = 'chubi-widget-loading';
-    loadingBadge.setAttribute('aria-label', '加载中');
-    loadingBadge.innerHTML = CYLINDER_SVG;
 
     var hit = document.createElement('div');
     hit.id = 'chubi-widget-hit';
@@ -355,7 +304,6 @@
     wrap.appendChild(poster);
     wrap.appendChild(frame);
     wrap.appendChild(hit);
-    wrap.appendChild(loadingBadge);
     wrap.appendChild(closeBtn);
     wrap.appendChild(restoreBtn);
     document.body.appendChild(wrap);
