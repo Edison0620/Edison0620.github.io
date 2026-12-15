@@ -33,8 +33,8 @@
       '  -webkit-user-select: none;',
       '}',
       '#chubi-widget-wrap.is-collapsed {',
-      '  width: 88px;',
-      '  height: 92px;',
+      '  width: 80px;',
+      '  height: 96px;',
       '  left: auto !important;',
       '  top: 56% !important;',
       '  transform: translateY(-50%) !important;',
@@ -46,23 +46,13 @@
       '  content: "";',
       '  position: absolute;',
       '  right: 0;',
-      '  top: 24px;',
-      '  width: 13px;',
-      '  height: 3px;',
+      '  top: 44px;',
+      '  width: 14px;',
+      '  height: 4px;',
       '  border-radius: 2px 0 0 2px;',
-      '  background: var(--ink, #2c2623);',
+      '  background: var(--ink-secondary, #3e342e);',
       '  pointer-events: none;',
-      '}',
-      '#chubi-widget-wrap.is-collapsed::after {',
-      '  content: "";',
-      '  position: absolute;',
-      '  right: 10px;',
-      '  top: 22.5px;',
-      '  width: 6px;',
-      '  height: 6px;',
-      '  border-radius: 50%;',
-      '  background: var(--ink, #2c2623);',
-      '  pointer-events: none;',
+      '  z-index: 0;',
       '}',
       '#chubi-widget-poster {',
       '  position: absolute;',
@@ -149,21 +139,18 @@
       '#chubi-widget-restore {',
       '  display: none;',
       '  position: absolute;',
-      '  right: 1.5px;',
-      '  top: 6px;',
-      '  width: 68px;',
-      '  height: 34px;',
+      '  right: -22.5px;',
+      '  top: 18.6px;',
+      '  width: 74px;',
+      '  height: 37px;',
       '  padding: 0;',
       '  border: none;',
       '  background: transparent;',
       '  cursor: pointer;',
       '  z-index: 1;',
-      '  transform-origin: 86% 58%;',
-      '  transform: rotate(-58deg);',
-      '  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);',
-      '}',
-      '#chubi-widget-restore:hover {',
-      '  transform: rotate(-44deg);',
+      '  transform-origin: 52% 74%;',
+      '  transform: rotate(-80deg);',
+      '  will-change: transform;',
       '}',
       '#chubi-widget-restore img {',
       '  width: 100%;',
@@ -260,9 +247,65 @@
       } catch (_) {}
     }
 
+    var HAT_REST = -80;
+    var hatSpring = { angle: HAT_REST, vel: 0, dropY: 0, dropVel: 0, raf: 0, lastT: 0 };
+
+    function stepHatSpring(now) {
+      if (!hatSpring.lastT) hatSpring.lastT = now;
+      var dt = Math.min(0.032, (now - hatSpring.lastT) / 1000);
+      hatSpring.lastT = now;
+
+      // Damped angular pendulum around the wall peg
+      var acc = -145 * (hatSpring.angle - HAT_REST) - 6.0 * hatSpring.vel;
+      hatSpring.vel += acc * dt;
+      hatSpring.angle += hatSpring.vel * dt;
+
+      // Subtle vertical settle onto the peg when first hung
+      var yAcc = -240 * hatSpring.dropY - 14 * hatSpring.dropVel;
+      hatSpring.dropVel += yAcc * dt;
+      hatSpring.dropY += hatSpring.dropVel * dt;
+
+      restoreBtn.style.transform =
+        'translateY(' + hatSpring.dropY.toFixed(2) + 'px) rotate(' + hatSpring.angle.toFixed(2) + 'deg)';
+
+      if (
+        Math.abs(hatSpring.angle - HAT_REST) < 0.08 &&
+        Math.abs(hatSpring.vel) < 0.15 &&
+        Math.abs(hatSpring.dropY) < 0.08 &&
+        Math.abs(hatSpring.dropVel) < 0.15
+      ) {
+        hatSpring.angle = HAT_REST;
+        hatSpring.vel = 0;
+        hatSpring.dropY = 0;
+        hatSpring.dropVel = 0;
+        hatSpring.raf = 0;
+        hatSpring.lastT = 0;
+        restoreBtn.style.transform = 'rotate(' + HAT_REST + 'deg)';
+        return;
+      }
+      hatSpring.raf = window.requestAnimationFrame(stepHatSpring);
+    }
+
+    function kickHatSpring(startAngle, startVel, startDropY) {
+      if (typeof startAngle === 'number') hatSpring.angle = startAngle;
+      if (typeof startVel === 'number') hatSpring.vel = startVel;
+      if (typeof startDropY === 'number') {
+        hatSpring.dropY = startDropY;
+        hatSpring.dropVel = 45;
+      }
+      if (!hatSpring.raf) {
+        hatSpring.lastT = 0;
+        hatSpring.raf = window.requestAnimationFrame(stepHatSpring);
+      }
+    }
+
     closeBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       setCollapsed(true);
+      kickHatSpring(-98, 240, -7);
+    });
+    restoreBtn.addEventListener('pointerenter', function () {
+      kickHatSpring(null, hatSpring.vel + 135, null);
     });
     restoreBtn.addEventListener('click', function () {
       setCollapsed(false);
