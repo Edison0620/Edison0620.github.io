@@ -32,13 +32,14 @@
       '  -webkit-user-select: none;',
       '}',
       '#chubi-widget-wrap.is-collapsed {',
-      '  width: auto;',
-      '  height: auto;',
+      '  width: 54px;',
+      '  height: 64px;',
       '  left: auto !important;',
-      '  top: auto !important;',
-      '  transform: none !important;',
-      '  right: 24px;',
-      '  bottom: 80px;',
+      '  top: 56% !important;',
+      '  transform: translateY(-50%) !important;',
+      '  right: 0;',
+      '  bottom: auto;',
+      '  overflow: visible;',
       '}',
       '#chubi-widget-poster {',
       '  position: absolute;',
@@ -91,14 +92,13 @@
       '}',
       '#chubi-widget-close {',
       '  position: absolute;',
-      '  top: 4px;',
-      '  right: 4px;',
-      '  width: 22px;',
-      '  height: 22px;',
-      '  border: 1px solid var(--hairline, rgba(28, 25, 23, 0.16));',
-      '  border-radius: 2px;',
-      '  background: var(--bg-surface, #faf9f5);',
-      '  box-shadow: 0 1px 3px var(--control-shadow, rgba(0, 0, 0, 0.08));',
+      '  top: 14px;',
+      '  right: 14px;',
+      '  width: 20px;',
+      '  height: 20px;',
+      '  border: none;',
+      '  border-radius: 999px;',
+      '  background: rgba(28, 25, 23, 0.08);',
       '  color: var(--ink-secondary, #6b6560);',
       '  font-size: 13px;',
       '  line-height: 20px;',
@@ -106,42 +106,49 @@
       '  padding: 0;',
       '  cursor: pointer;',
       '  opacity: 0;',
-      '  transition: opacity 0.2s ease, color 0.15s ease;',
+      '  transition: opacity 0.18s ease, background 0.15s ease, color 0.15s ease;',
       '  z-index: 2;',
       '}',
+      '[data-theme="dark"] #chubi-widget-close {',
+      '  background: rgba(255, 255, 255, 0.1);',
+      '}',
       '#chubi-widget-wrap:hover #chubi-widget-close {',
-      '  opacity: 1;',
+      '  opacity: 0.72;',
       '}',
       '#chubi-widget-close:hover {',
-      '  color: var(--accent, #c84b31);',
+      '  opacity: 1 !important;',
+      '  background: rgba(28, 25, 23, 0.16);',
+      '  color: var(--ink, #1c1917);',
       '}',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-close {',
       '  display: none;',
       '}',
       '#chubi-widget-restore {',
       '  display: none;',
-      '  width: 44px;',
-      '  height: 44px;',
+      '  position: absolute;',
+      '  right: -18px;',
+      '  top: 0;',
+      '  width: 68px;',
+      '  height: 64px;',
       '  padding: 0;',
-      '  border: 1px solid var(--hairline, rgba(28, 25, 23, 0.16));',
-      '  border-radius: 2px;',
-      '  background: var(--bg-surface, #faf9f5);',
-      '  box-shadow: 0 1px 3px var(--control-shadow, rgba(0, 0, 0, 0.08));',
-      '  color: var(--ink-secondary, #6b6560);',
+      '  border: none;',
+      '  background: transparent;',
       '  cursor: pointer;',
-      '  transition: color 0.15s ease;',
+      '  transform: translateX(0) rotate(-14deg);',
+      '  transform-origin: right center;',
+      '  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);',
       '}',
       '#chubi-widget-restore:hover {',
-      '  color: var(--accent, #c84b31);',
+      '  transform: translateX(-12px) rotate(-6deg);',
       '}',
       '#chubi-widget-restore svg {',
-      '  width: 18px;',
-      '  height: 18px;',
+      '  width: 100%;',
+      '  height: 100%;',
       '  display: block;',
+      '  overflow: visible;',
       '}',
       '#chubi-widget-wrap.is-collapsed #chubi-widget-restore {',
-      '  display: grid;',
-      '  place-items: center;',
+      '  display: block;',
       '}',
       '@media (max-width: 1199px) {',
       '  #chubi-widget-wrap:not(.is-collapsed) { width: 148px; height: 148px; left: calc(100vw - 160px); }',
@@ -181,12 +188,12 @@
     var hit = document.createElement('div');
     hit.id = 'chubi-widget-hit';
 
-    var BULLET_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<g transform="rotate(-35 12 12)">' +
-      '<path d="M5.5 9.8h7.8c2.4 0 5.1.8 6.2 2.2-1.1 1.4-3.8 2.2-6.2 2.2H5.5z"/>' +
-      '<path d="M4.2 9.2v5.6"/>' +
-      '<path d="M12.4 9.9v4.2"/>' +
-      '</g>' +
+    var PEEK_HAT_SVG = '<svg viewBox="0 0 80 64" aria-hidden="true">' +
+      '<path d="M8 40 C12 31, 28 31, 44 33 C58 35, 70 34, 78 31 C76 41, 62 46, 42 45 C24 44, 10 46, 8 40 Z" fill="#f7f3eb" stroke="#181412" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M26 33 C28 16, 36 10, 48 11 C58 12, 65 18, 66 33 Z" fill="#f7f3eb" stroke="#181412" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M26.5 29 C38 31, 52 32, 65.5 30 L66 35 C52 37, 38 36, 26 34 Z" fill="#6b4f3d" stroke="#181412" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="49" cy="32.5" r="5.6" fill="#f7f3eb" stroke="#181412" stroke-width="2"/>' +
+      '<path d="M49 28.6 L50.1 31.1 L52.8 31.3 L50.7 33.1 L51.4 35.7 L49 34.3 L46.6 35.7 L47.3 33.1 L45.2 31.3 L47.9 31.1 Z" fill="#181412"/>' +
       '</svg>';
 
     var closeBtn = document.createElement('button');
@@ -199,7 +206,7 @@
     restoreBtn.id = 'chubi-widget-restore';
     restoreBtn.type = 'button';
     restoreBtn.setAttribute('aria-label', '展开牛仔挂件');
-    restoreBtn.innerHTML = BULLET_SVG;
+    restoreBtn.innerHTML = PEEK_HAT_SVG;
 
     var frame = document.createElement('iframe');
     frame.id = 'chubi-widget-frame';
