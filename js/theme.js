@@ -346,4 +346,13 @@
     });
   }
 
+  var stickyHeader = document.querySelector('.site-header, .writing-topbar');
+  if (stickyHeader) {
+    var updateStickyHeader = function () {
+      stickyHeader.classList.toggle('is-stuck', window.scrollY > 12);
+    };
+    updateStickyHeader();
+    window.addEventListener('scroll', updateStickyHeader, { passive: true });
+  }
+
 })();

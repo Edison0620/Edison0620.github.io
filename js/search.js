@@ -4,7 +4,7 @@
   var root = document.querySelector('[data-search-root]');
   if (!root) return;
 
-  var trigger = root.querySelector('[data-search-open]');
+  var trigger = root.querySelector('[data-search-open]') || document.querySelector('[data-search-open]');
   var dialog = root.querySelector('[data-search-dialog]');
   var closeButton = root.querySelector('[data-search-close]');
   var form = root.querySelector('[data-search-form]');
@@ -22,8 +22,10 @@
   var restoreFocusTo = null;
   var resultLimit = 20;
 
+  var isZh = locale.toLowerCase().indexOf('zh') === 0;
   var labels = {
     loading: root.getAttribute('data-label-loading') || 'Loading search index…',
+    recent: isZh ? '最近文章' : 'Recent posts',
     empty: root.getAttribute('data-label-empty') || 'No matching content found',
     error: root.getAttribute('data-label-error') || 'Could not load the search index. Please try again.',
     count: root.getAttribute('data-label-count') || '{count} results found',
@@ -154,6 +156,34 @@
     return snippet;
   };
 
+  var appendHighlighted = function (parent, text, terms) {
+    if (!text) return;
+    var escaped = terms
+      .map(function (term) { return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); })
+      .filter(Boolean);
+    if (!escaped.length) {
+      parent.textContent = text;
+      return;
+    }
+    var regex = new RegExp('(' + escaped.join('|') + ')', 'gi');
+    var lastIndex = 0;
+    var match;
+    while ((match = regex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      var mark = document.createElement('mark');
+      mark.className = 'site-search__mark';
+      mark.textContent = match[0];
+      parent.appendChild(mark);
+      lastIndex = regex.lastIndex;
+      if (match[0].length === 0) regex.lastIndex += 1;
+    }
+    if (lastIndex < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  };
+
   var renderResults = function (matches, terms) {
     clearResults();
     var fragment = document.createDocumentFragment();
@@ -168,14 +198,14 @@
 
       var title = document.createElement('span');
       title.className = 'site-search__result-title';
-      title.textContent = entry.title;
+      appendHighlighted(title, entry.title, terms);
       link.appendChild(title);
 
       var snippetText = createSnippet(entry.content, terms);
       if (snippetText) {
         var snippet = document.createElement('span');
         snippet.className = 'site-search__result-snippet';
-        snippet.textContent = snippetText;
+        appendHighlighted(snippet, snippetText, terms);
         link.appendChild(snippet);
       }
 
@@ -192,8 +222,14 @@
     retry.hidden = true;
 
     if (!terms.length) {
-      clearResults();
-      status.textContent = '';
+      var recent = index.slice(0, 5);
+      if (recent.length) {
+        renderResults(recent, []);
+        status.textContent = labels.recent;
+      } else {
+        clearResults();
+        status.textContent = '';
+      }
       return;
     }
 
@@ -295,11 +331,44 @@
     if (event.target === dialog) closeSearch();
   });
 
+  var isEditableTarget = function (target) {
+    if (!target || !target.tagName) return false;
+    var tag = target.tagName.toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
+  };
+
   document.addEventListener('keydown', function (event) {
-    if (!isOpen()) return;
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (isOpen()) closeSearch();
+      else openSearch();
+      return;
+    }
+    if (!isOpen()) {
+      if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditableTarget(event.target)) {
+        event.preventDefault();
+        openSearch();
+      }
+      return;
+    }
     if (event.key === 'Escape') {
       event.preventDefault();
       closeSearch();
+      return;
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      var links = Array.prototype.slice.call(resultsList.querySelectorAll('.site-search__result-link'));
+      if (!links.length) return;
+      event.preventDefault();
+      var currentIndex = links.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        var nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % links.length;
+        links[nextIndex].focus();
+      } else if (currentIndex <= 0) {
+        input.focus();
+      } else {
+        links[currentIndex - 1].focus();
+      }
       return;
     }
     if (event.key !== 'Tab') return;

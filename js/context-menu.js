@@ -3,9 +3,38 @@
 
   var menu = document.getElementById('site-context-menu');
   var postsData = document.getElementById('site-context-posts');
-  if (!menu || !postsData) return;
+  var postsUrl = menu && menu.getAttribute('data-context-posts-url');
+  if (!menu || (!postsData && !postsUrl)) return;
 
-  var posts = JSON.parse(postsData.textContent);
+  var posts = postsData ? JSON.parse(postsData.textContent) : null;
+  var postsPromise = null;
+  function loadPosts() {
+    if (Array.isArray(posts)) return Promise.resolve(posts);
+    if (postsPromise) return postsPromise;
+    if (!postsUrl || typeof window.fetch !== 'function') {
+      posts = [];
+      return Promise.resolve(posts);
+    }
+    postsPromise = window.fetch(postsUrl, { credentials: 'same-origin' })
+      .then(function (response) { return response.ok ? response.json() : []; })
+      .then(function (list) {
+        posts = Array.isArray(list) ? list : [];
+        return posts;
+      })
+      .catch(function () {
+        postsPromise = null;
+        return [];
+      });
+    return postsPromise;
+  }
+  function pickRandomPost(list) {
+    if (Array.isArray(list) && list.length) {
+      random.href = list[Math.floor(Math.random() * list.length)];
+      random.hidden = false;
+    } else {
+      random.hidden = true;
+    }
+  }
   var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"], [role="menuitemradio"]'));
   var random = menu.querySelector('[data-context-random]');
   var palettes = Array.prototype.slice.call(menu.querySelectorAll('[data-accent-choice]'));
@@ -30,11 +59,11 @@
 
   function openAt(x, y) {
     previousFocus = document.activeElement;
-    if (posts.length) {
-      random.href = posts[Math.floor(Math.random() * posts.length)];
-      random.hidden = false;
+    if (Array.isArray(posts)) {
+      pickRandomPost(posts);
     } else {
       random.hidden = true;
+      loadPosts().then(pickRandomPost);
     }
     syncPalette();
     menu.hidden = false;

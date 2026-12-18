@@ -105,6 +105,10 @@
     var articleEnd = 0;
     var activeIndex = -1;
     var ticking = false;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pointerWave = null;
+    var peekTimer = null;
+    var hasScrolled = false;
     var minorLayer = document.createElement('li');
     minorLayer.className = 'toc-rail__minor-layer';
     minorLayer.setAttribute('aria-hidden', 'true');
@@ -159,8 +163,10 @@
 
     var renderActive = function (index) {
       if (index === activeIndex) return;
+      var changed = activeIndex >= 0;
       if (activeIndex >= 0) {
         links[activeIndex].classList.remove('is-active');
+        links[activeIndex].classList.remove('is-peeking');
         links[activeIndex].removeAttribute('aria-current');
         links[activeIndex].classList.remove('is-at-heading');
       }
@@ -170,6 +176,15 @@
       links.forEach(function (link, position) {
         link.classList.toggle('is-past', position < index);
       });
+      if (changed && hasScrolled && !mobile.matches && !reduceMotion) {
+        if (peekTimer) window.clearTimeout(peekTimer);
+        var currentLink = links[activeIndex];
+        currentLink.classList.add('is-peeking');
+        peekTimer = window.setTimeout(function () {
+          currentLink.classList.remove('is-peeking');
+          peekTimer = null;
+        }, 1500);
+      }
       toggle.querySelector('.toc-rail__toggle-label').textContent =
         (document.documentElement.lang.startsWith('zh') ? '本文目录 · ' : 'On this page · ') + links[index].getAttribute('aria-label');
     };
@@ -206,8 +221,14 @@
           (target - positions[result]) / Math.max(1, positions[result + 1] - positions[result])));
       }
       var wavePosition = result + progress;
+      var combinedProximity = function (pos) {
+        var scrollProx = Math.max(0, 1 - Math.abs(pos - wavePosition) / 0.55);
+        if (pointerWave === null) return scrollProx;
+        var hoverProx = Math.max(0, 1 - Math.abs(pos - pointerWave) / 0.65);
+        return Math.max(scrollProx, hoverProx);
+      };
       links.forEach(function (link, index) {
-        var proximity = Math.max(0, 1 - Math.abs(index - wavePosition) / 0.55);
+        var proximity = combinedProximity(index);
         var wave = (proximity * proximity).toFixed(2);
         if (wave !== markerWaves[index]) {
           link.style.setProperty('--wave', wave);
@@ -215,7 +236,8 @@
         }
       });
       minorTicks.forEach(function (tick) {
-        var proximity = Math.max(0, 1 - Math.abs(tick.position - wavePosition) / 0.55);
+        var scrollProx = Math.max(0, 1 - Math.abs(tick.position - wavePosition) / 0.55);
+        var proximity = combinedProximity(tick.position);
         var finalTick = tick.tail && tick === minorTicks[minorTicks.length - 1];
         var wave = (finalTick && atPageEnd ? 1 : proximity * proximity).toFixed(2);
         if (wave !== tick.wave) {
@@ -223,7 +245,7 @@
           tick.wave = wave;
         }
         tick.element.classList.toggle('is-past', finalTick ? atPageEnd : tick.position < wavePosition);
-        tick.element.classList.toggle('is-current', finalTick ? atPageEnd : proximity > 0.7);
+        tick.element.classList.toggle('is-current', finalTick ? atPageEnd : scrollProx > 0.7);
       });
     };
 
@@ -233,6 +255,30 @@
       window.requestAnimationFrame(updateActive);
     };
 
+    var onScroll = function () {
+      hasScrolled = true;
+      requestUpdate();
+    };
+
+    if (!reduceMotion) {
+      list.addEventListener('pointermove', function (event) {
+        if (mobile.matches || !links.length) return;
+        var firstRect = links[0].getBoundingClientRect();
+        var lastRect = links[links.length - 1].getBoundingClientRect();
+        var firstY = firstRect.top + firstRect.height / 2;
+        var lastY = lastRect.top + lastRect.height / 2;
+        var span = Math.max(1, lastY - firstY);
+        var ratio = (event.clientY - firstY) / span;
+        pointerWave = Math.max(0, Math.min(links.length - 1, ratio * (links.length - 1)));
+        requestUpdate();
+      }, { passive: true });
+      list.addEventListener('pointerleave', function () {
+        if (pointerWave === null) return;
+        pointerWave = null;
+        requestUpdate();
+      });
+    }
+
     var remeasure = function () {
       measure();
       measureTicks();
@@ -240,7 +286,7 @@
     };
     if (window.ResizeObserver) new ResizeObserver(remeasure).observe(article);
 
-    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', remeasure, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
 

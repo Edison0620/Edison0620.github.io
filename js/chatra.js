@@ -75,7 +75,4 @@
       loadChatra();
     });
   });
-
-  if (window.requestIdleCallback) window.requestIdleCallback(loadChatra, { timeout: 2500 });
-  else window.setTimeout(loadChatra, 1500);
 })();

@@ -436,7 +436,7 @@
     }
     if (target === currentTheme()) return;
 
-    if (!supportsAnimatedReveal()) {
+    if (!supportsAnimatedReveal() || controls.root.getAttribute("data-liquid-reveal") === "false") {
       applyTheme(target, true);
       return;
     }
