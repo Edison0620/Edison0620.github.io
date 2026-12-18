@@ -213,14 +213,44 @@
         target >= positions[result] && target - positions[result] <= 32);
       var progress;
       if (result === links.length - 1) {
-        var sectionStart = Math.min(maxScroll, positions[result] - offset);
-        progress = Math.max(0, Math.min(1,
-          (window.pageYOffset - sectionStart) / Math.max(1, maxScroll - sectionStart)));
+        var endTarget = Math.min(maxScroll + offset, Math.max(positions[result] + 1, articleEnd));
+        progress = atPageEnd ? 1 : Math.max(0, Math.min(1,
+          (target - positions[result]) / Math.max(1, endTarget - positions[result])));
       } else {
         progress = Math.max(0, Math.min(1,
           (target - positions[result]) / Math.max(1, positions[result + 1] - positions[result])));
       }
       var wavePosition = result + progress;
+
+      // Pick strictly ONE reading needle across all major + minor ticks.
+      var needleType = 'major';
+      var needleIndex = result;
+      var needlePos = result;
+      var bestDist = Math.abs(result - wavePosition);
+      for (var m = 0; m < links.length; m += 1) {
+        var majorDist = Math.abs(m - wavePosition);
+        if (majorDist < bestDist) {
+          bestDist = majorDist;
+          needleType = 'major';
+          needleIndex = m;
+          needlePos = m;
+        }
+      }
+      for (var t = 0; t < minorTicks.length; t += 1) {
+        var minorDist = Math.abs(minorTicks[t].position - wavePosition);
+        if (minorDist < bestDist) {
+          bestDist = minorDist;
+          needleType = 'minor';
+          needleIndex = t;
+          needlePos = minorTicks[t].position;
+        }
+      }
+      if (atPageEnd && minorTicks.length && minorTicks[minorTicks.length - 1].tail) {
+        needleType = 'minor';
+        needleIndex = minorTicks.length - 1;
+        needlePos = minorTicks[needleIndex].position;
+      }
+
       var combinedProximity = function (pos) {
         var scrollProx = Math.max(0, 1 - Math.abs(pos - wavePosition) / 0.55);
         if (pointerWave === null) return scrollProx;
@@ -229,23 +259,25 @@
       };
       links.forEach(function (link, index) {
         var proximity = combinedProximity(index);
-        var wave = (proximity * proximity).toFixed(2);
+        var isNeedle = needleType === 'major' && needleIndex === index;
+        var wave = (isNeedle ? Math.max(0.85, proximity * proximity) : proximity * proximity).toFixed(2);
         if (wave !== markerWaves[index]) {
           link.style.setProperty('--wave', wave);
           markerWaves[index] = wave;
         }
+        link.classList.toggle('is-needle', isNeedle);
+        link.classList.toggle('is-past', index < needlePos);
       });
-      minorTicks.forEach(function (tick) {
-        var scrollProx = Math.max(0, 1 - Math.abs(tick.position - wavePosition) / 0.55);
+      minorTicks.forEach(function (tick, index) {
         var proximity = combinedProximity(tick.position);
-        var finalTick = tick.tail && tick === minorTicks[minorTicks.length - 1];
-        var wave = (finalTick && atPageEnd ? 1 : proximity * proximity).toFixed(2);
+        var isNeedle = needleType === 'minor' && needleIndex === index;
+        var wave = (isNeedle ? Math.max(0.85, proximity * proximity) : proximity * proximity).toFixed(2);
         if (wave !== tick.wave) {
           tick.element.style.setProperty('--wave', wave);
           tick.wave = wave;
         }
-        tick.element.classList.toggle('is-past', finalTick ? atPageEnd : tick.position < wavePosition);
-        tick.element.classList.toggle('is-current', finalTick ? atPageEnd : scrollProx > 0.7);
+        tick.element.classList.toggle('is-current', isNeedle);
+        tick.element.classList.toggle('is-past', tick.position < needlePos);
       });
     };
 

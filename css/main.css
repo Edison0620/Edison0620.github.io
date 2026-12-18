@@ -183,11 +183,70 @@ body[data-mode="employee"] .view--employee {
   font-family: var(--font-mono);
   font-size: 12px;
 }
+.site-nav__slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .site-nav__links {
+  grid-area: 1 / 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 14px;
+  min-width: 0;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.site-nav__context {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1), color 160ms ease;
+}
+.site-nav__context:hover {
+  color: var(--accent);
+}
+.site-nav__context:focus-visible {
+  outline: none;
+  color: var(--accent);
+}
+.site-nav__context-title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.site-header.is-reading .site-nav__links,
+.writing-topbar.is-reading .site-nav__links {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+.site-header.is-reading .site-nav__context,
+.writing-topbar.is-reading .site-nav__context {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 .site-nav__tools {
   display: inline-flex;
@@ -292,6 +351,8 @@ body[data-mode="employee"] .view--employee {
 @media (prefers-reduced-motion: reduce) {
   html,
   body,
+  .site-nav__links,
+  .site-nav__context,
   .theme-switch__track,
   .theme-switch__thumb {
     transition: none;
@@ -720,16 +781,39 @@ body[data-mode="employee"] .view--employee {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 18px;
+  gap: 8px 10px;
   margin-bottom: 36px;
 }
 .writing-topbar .writing-back {
-  color: var(--ink-primary);
-  font-weight: 500;
+  flex: 0 0 auto;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0 0 0 -4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+}
+.writing-topbar .writing-back svg {
+  display: block;
+  transition: transform 160ms ease;
+}
+.writing-topbar .writing-back:hover {
+  background: var(--soft-fill);
+  color: var(--accent);
+}
+.writing-topbar .writing-back:hover svg {
+  transform: translateX(-1.5px);
+}
+.writing-topbar .writing-back:focus-visible {
+  background: var(--soft-fill);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
 }
 .writing-topbar .site-nav--compact {
-  padding-left: 16px;
-  border-left: 1px solid var(--hairline);
+  padding-left: 0;
+  border-left: 0;
 }
 @media (max-width: 600px) {
   .writing-topbar .site-nav--compact {
@@ -2148,13 +2232,13 @@ body .token-usage-app .token-usage-details > div {
   top: 50%;
   left: 0;
   z-index: 20;
-  width: 200px;
+  width: 216px;
   transform: translateY(-50%);
   font-family: var(--font-mono);
 }
 @media (min-width: 1360px) {
   .toc-rail {
-    width: 224px;
+    width: 240px;
   }
 }
 .toc-rail[hidden], .toc-rail__nav[hidden] { display: none; }
@@ -2176,12 +2260,12 @@ body .token-usage-app .token-usage-details > div {
 .toc-rail__minor-tick {
   position: absolute;
   left: 0;
-  width: 6px;
+  width: 5px;
   height: 2px;
   border-radius: 0 999px 999px 0;
   background: var(--ink-tertiary);
   opacity: 0.28;
-  transform: translateY(-50%) scaleX(calc(1 + var(--wave, 0) * 2.2));
+  transform: translateY(-50%) scaleX(calc(1 + var(--wave, 0) * 1.9));
   transform-origin: left center;
   transition: transform 180ms ease-out, opacity 180ms ease-out, background-color 180ms ease-out;
 }
@@ -2197,17 +2281,17 @@ body .token-usage-app .token-usage-details > div {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 24px;
   min-height: 36px;
   padding: 4px 12px 4px 0;
   text-decoration: none;
   color: var(--ink-tertiary);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
   transition: color 160ms ease;
 }
-.toc-rail__item--level-3 .toc-rail__label { padding-left: 10px; }
-.toc-rail__item--level-4 .toc-rail__label { padding-left: 20px; }
+.toc-rail__item--level-3 .toc-rail__label { padding-left: 10px; font-size: 11px; }
+.toc-rail__item--level-4 .toc-rail__label { padding-left: 18px; font-size: 11px; }
 .toc-rail__label {
   display: block;
   flex: 1 1 0;
@@ -2234,28 +2318,27 @@ body .token-usage-app .token-usage-details > div {
 }
 .toc-rail__marker {
   flex: 0 0 auto;
-  width: 14px;
+  width: 12px;
   height: 2px;
   border-radius: 0 999px 999px 0;
-  background: currentColor;
+  background: var(--ink-tertiary);
   opacity: 0.34;
-  transform: scaleX(calc(1 + var(--wave, 0) * 1.4));
+  transform: scaleX(calc(1 + var(--wave, 0) * 1.15));
   transform-origin: left center;
   transition: transform 180ms ease-out, opacity 180ms ease-out, background-color 180ms ease-out;
 }
 .toc-rail__link.is-past { color: var(--ink-secondary); }
-.toc-rail__link.is-past .toc-rail__marker { opacity: 0.72; }
+.toc-rail__link.is-past .toc-rail__marker { background: var(--ink-secondary); opacity: 0.72; }
+.toc-rail__link:hover:not(.is-active) { color: var(--ink-primary); }
+.toc-rail__link:hover:not(.is-needle) .toc-rail__marker { background: var(--ink-primary); opacity: 0.9; }
 .toc-rail__link.is-active,
-.toc-rail__link:hover,
-.toc-rail__link.is-at-heading { color: var(--accent); }
-.toc-rail__link.is-active .toc-rail__marker,
-.toc-rail__link:hover .toc-rail__marker,
-.toc-rail__link.is-at-heading .toc-rail__marker { opacity: 1; }
+.toc-rail__link.is-at-heading { color: var(--accent); font-weight: 600; }
+.toc-rail__link.is-needle .toc-rail__marker { background: var(--accent); opacity: 1; }
 @media (max-width: 1080px) and (min-width: 801px) {
   .toc-rail__label { display: none !important; }
 }
 @media (max-width: 1080px) and (min-width: 801px) {
-  .toc-rail { left: 0; right: auto; width: 32px; }
+  .toc-rail { left: 0; right: auto; width: 36px; }
 }
 @media (max-width: 800px) {
   .toc-rail {
