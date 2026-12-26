@@ -368,10 +368,10 @@
     var updateStickyHeader = function () {
       stickyTicking = false;
       var currentY = Math.max(0, window.scrollY);
-      var stuck = currentY > 12;
+      var stuck = currentY > 4;
       stickyHeader.classList.toggle('is-stuck', stuck);
 
-      if (currentY <= 12) {
+      if (currentY <= 4) {
         scrollDir = 'up';
         scrollAnchorY = currentY;
       } else if (currentY > lastScrollY) {
