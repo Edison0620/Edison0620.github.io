@@ -6,6 +6,7 @@
   var loading = false;
   var loaded = false;
   var pendingOpen = false;
+  var openingTimer = 0;
   var watchedPanel = null;
   var panelObserver = null;
   var bodyObserver = null;
@@ -14,6 +15,26 @@
       if (busy) button.setAttribute('aria-busy', 'true');
       else button.removeAttribute('aria-busy');
     });
+  };
+  var setOpening = function (opening) {
+    if (openingTimer && typeof clearTimeout === 'function') {
+      clearTimeout(openingTimer);
+      openingTimer = 0;
+    }
+    if (document.documentElement.classList) {
+      if (opening) document.documentElement.classList.add('carver-chat-opening');
+      else document.documentElement.classList.remove('carver-chat-opening');
+    }
+    buttons.forEach(function (button) {
+      if (opening) button.setAttribute('data-chat-opening', 'true');
+      else button.removeAttribute('data-chat-opening');
+    });
+    if (opening && typeof setTimeout === 'function') {
+      openingTimer = setTimeout(function () {
+        openingTimer = 0;
+        setOpening(false);
+      }, 8000);
+    }
   };
 
   function isPanelExpanded(panel) {
@@ -26,6 +47,7 @@
   }
 
   function syncExpanded(open) {
+    if (open) setOpening(false);
     if (document.documentElement.classList) {
       if (open) document.documentElement.classList.add('carver-chat-open');
       else document.documentElement.classList.remove('carver-chat-open');
@@ -78,7 +100,7 @@
     window.ChatraID = buttons[0].getAttribute('data-chatra-id');
     window.ChatraSetup = {
       customWidgetButton: '[data-chat-open]',
-      buttonPosition: window.innerWidth <= 800 ? 'lt' : 'bl',
+      buttonPosition: window.innerWidth <= 800 ? 'lt' : 'br',
       colors: colors()
     };
     var script = document.createElement('script');
@@ -103,6 +125,7 @@
       loading = false;
       pendingOpen = false;
       setBusy(false);
+      setOpening(false);
     };
     document.head.appendChild(script);
   }
@@ -120,6 +143,7 @@
     button.addEventListener('pointerenter', loadChatra);
     button.addEventListener('focus', loadChatra);
     button.addEventListener('click', function () {
+      setOpening(true);
       if (loaded) {
         window.Chatra('openChat', true);
         return;

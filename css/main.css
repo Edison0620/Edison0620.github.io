@@ -2177,7 +2177,8 @@ body .token-usage-app .token-usage-details > div {
   }
 }
 #chubi-widget-wrap:is(:hover, :focus-within) .site-chat__footer,
-#chubi-widget-wrap .site-chat__footer[aria-busy="true"] {
+#chubi-widget-wrap .site-chat__footer[aria-busy="true"],
+#chubi-widget-wrap .site-chat__footer[data-chat-opening="true"] {
   opacity: 1;
   pointer-events: auto;
   translate: 0 0;
@@ -2209,9 +2210,11 @@ body .token-usage-app .token-usage-details > div {
 #chubi-widget-wrap .site-chat__bubble-dot {
   fill: currentColor;
   opacity: 0.65;
+  transform-box: fill-box;
+  transform-origin: center;
   transition: fill 160ms ease, opacity 160ms ease;
 }
-#chubi-widget-wrap .site-chat__footer:is(:hover, :focus-visible) {
+#chubi-widget-wrap .site-chat__footer:is(:hover, :focus-visible, [aria-busy="true"], [data-chat-opening="true"]) {
   color: var(--accent);
   background: transparent;
   box-shadow: none;
@@ -2219,7 +2222,7 @@ body .token-usage-app .token-usage-details > div {
 #chubi-widget-wrap .site-chat__footer:is(:hover, :focus-visible) svg {
   transform: translate(-1px, -1.5px) scale(1.06);
 }
-#chubi-widget-wrap .site-chat__footer:is(:hover, :focus-visible) .site-chat__bubble-dot {
+#chubi-widget-wrap .site-chat__footer:is(:hover, :focus-visible, [aria-busy="true"], [data-chat-opening="true"]) .site-chat__bubble-dot {
   fill: var(--accent);
   opacity: 1;
 }
@@ -2229,26 +2232,45 @@ body .token-usage-app .token-usage-details > div {
   border-radius: 999px;
 }
 #chubi-widget-wrap .site-chat__footer:active svg {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
-#chubi-widget-wrap .site-chat__footer[aria-busy="true"] svg { display: none; }
-#chubi-widget-wrap .site-chat__footer[aria-busy="true"]::after { margin-left: 0; }
+#chubi-widget-wrap .site-chat__footer[aria-busy="true"]::after,
+#chubi-widget-wrap .site-chat__footer[data-chat-opening="true"]::after {
+  content: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #chubi-widget-wrap .site-chat__footer:is([aria-busy="true"], [data-chat-opening="true"]) .site-chat__bubble-dot {
+    animation: carver-bubble-dot 720ms ease-in-out infinite;
+  }
+  #chubi-widget-wrap .site-chat__footer:is([aria-busy="true"], [data-chat-opening="true"]) .site-chat__bubble-dot:nth-of-type(2) {
+    animation-delay: 130ms;
+  }
+  #chubi-widget-wrap .site-chat__footer:is([aria-busy="true"], [data-chat-opening="true"]) .site-chat__bubble-dot:nth-of-type(3) {
+    animation-delay: 260ms;
+  }
+  @keyframes carver-bubble-dot {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+    35% { transform: translateY(-3px); opacity: 1; }
+  }
+}
 .site-chat__floating:hover,
 .site-chat__footer:hover { color: var(--accent); }
 .site-chat__floating[hidden], .site-chat__footer[hidden] { display: none; }
 @media (min-width: 801px) {
   #chatra.chatra--custom-button {
-    left: max(24px, env(safe-area-inset-left)) !important;
-    right: auto !important;
+    right: max(24px, env(safe-area-inset-right)) !important;
+    left: auto !important;
   }
 }
 
-.site-chat__footer[aria-busy="true"] {
+.site-chat__footer[aria-busy="true"],
+.site-chat__footer[data-chat-opening="true"] {
   color: var(--accent);
   cursor: progress;
 }
 .site-chat__floating[aria-busy="true"]::after,
-.site-chat__footer[aria-busy="true"]::after {
+.site-chat__footer[aria-busy="true"]::after,
+.site-chat__footer[data-chat-opening="true"]::after {
   content: "";
   display: inline-block;
   width: 11px;
@@ -2264,7 +2286,8 @@ body .token-usage-app .token-usage-details > div {
 }
 @media (prefers-reduced-motion: reduce) {
   .site-chat__floating[aria-busy="true"]::after,
-  .site-chat__footer[aria-busy="true"]::after { animation: none; }
+  .site-chat__footer[aria-busy="true"]::after,
+  .site-chat__footer[data-chat-opening="true"]::after { animation: none; }
 }
 
 .site-chat__footer {
@@ -2289,7 +2312,20 @@ html.carver-chat-open #chubi-widget-wrap .site-chat__footer {
   pointer-events: none !important;
   opacity: 0 !important;
 }
+body:has(#chatra.chatra--expanded:not(.chatra--transparent)) #chubi-widget-wrap:not(.is-collapsed),
+html.carver-chat-open #chubi-widget-wrap:not(.is-collapsed) {
+  opacity: 0;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
+  #chubi-widget-wrap:not(.is-collapsed) {
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1) 40ms, scale 240ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+  }
+  body:has(#chatra.chatra--expanded:not(.chatra--transparent)) #chubi-widget-wrap:not(.is-collapsed),
+  html.carver-chat-open #chubi-widget-wrap:not(.is-collapsed) {
+    scale: 0.94;
+    transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1), scale 160ms cubic-bezier(0.4, 0, 1, 1);
+  }
   .site-chat__footer {
     translate: 0 0;
     scale: 1;
@@ -2307,13 +2343,13 @@ html.carver-chat-open #chubi-widget-wrap .site-chat__footer {
   body:has(#chatra.chatra--expanded:not(.chatra--transparent)) #chubi-widget-wrap .site-chat__footer,
   html.carver-chat-open .site-chat__footer,
   html.carver-chat-open #chubi-widget-wrap .site-chat__footer {
-    translate: 0 -6px !important;
-    scale: 0.88 !important;
+    translate: 4px -6px !important;
+    scale: 0.78 !important;
     transition:
-      opacity 160ms cubic-bezier(0.4, 0, 1, 1),
-      translate 160ms cubic-bezier(0.4, 0, 1, 1),
-      scale 160ms cubic-bezier(0.4, 0, 1, 1),
-      visibility 0ms linear 160ms,
+      opacity 150ms cubic-bezier(0.4, 0, 1, 1),
+      translate 150ms cubic-bezier(0.4, 0, 1, 1),
+      scale 150ms cubic-bezier(0.4, 0, 1, 1),
+      visibility 0ms linear 150ms,
       color 160ms ease,
       border-color 160ms ease,
       background-color 160ms ease,
@@ -2321,7 +2357,7 @@ html.carver-chat-open #chubi-widget-wrap .site-chat__footer {
   }
   #chatra.chatra--custom-button.chatra--expanded:not(.chatra--transparent) {
     transform-origin: bottom center;
-    animation: carver-chat-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: carver-chat-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   #chatra.chatra--custom-button.chatra--expanded:not(.chatra--transparent) #chatra__iframe-wrapper {
     animation: none !important;
@@ -2329,8 +2365,8 @@ html.carver-chat-open #chubi-widget-wrap .site-chat__footer {
   @keyframes carver-chat-enter {
     from {
       opacity: 0;
-      translate: 0 12px;
-      scale: 0.97;
+      translate: 0 14px;
+      scale: 0.94;
     }
     to {
       opacity: 1;
@@ -2341,7 +2377,7 @@ html.carver-chat-open #chubi-widget-wrap .site-chat__footer {
 }
 @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
   #chatra.chatra--custom-button.chatra--expanded:not(.chatra--transparent) {
-    transform-origin: bottom left;
+    transform-origin: bottom right;
   }
 }
 .site-chat__footer:focus-visible {
