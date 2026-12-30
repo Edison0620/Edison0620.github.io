@@ -9,8 +9,128 @@
 
 /* ---------- Editor Panel & Controls (Crisp Sharp-Edged Stationery Sheet) ---------- */
 
+.writing-comments [data-waline] .wl-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment {
+  margin: 12px 0 4px;
+}
+
+/* Logged-in user sticker + logout corner badge — kept cleanly clear of .wl-panel */
+.writing-comments [data-waline] .wl-login-info {
+  flex: 0 0 auto;
+  width: 58px;
+  max-width: 72px;
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.writing-comments [data-waline] .wl-avatar {
+  position: relative;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto;
+  padding: 2px;
+  border: 1.5px solid var(--ink-frame);
+  border-radius: 2px;
+  background: var(--image-surface);
+  box-shadow: 2px 2px 0 var(--paper-shadow-soft);
+  overflow: visible;
+  transform: rotate(-2deg);
+  transition: transform 180ms ease;
+}
+
+.writing-comments [data-waline] .wl-avatar:hover {
+  transform: rotate(0deg);
+}
+
+.writing-comments [data-waline] .wl-avatar > .wl-login-nick {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  line-height: 0;
+}
+
+.writing-comments [data-waline] .wl-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1px;
+  object-fit: cover;
+}
+
+.writing-comments [data-waline] .wl-logout-btn {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -8px;
+  z-index: 2;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.25px solid color-mix(in srgb, var(--ink-frame) 72%, transparent);
+  border-radius: 999px;
+  background: var(--paper-ivory);
+  color: var(--ink-secondary);
+  box-shadow: 1px 1px 0 var(--paper-shadow-soft);
+  line-height: 0;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.writing-comments [data-waline] .wl-logout-btn svg {
+  display: none;
+}
+
+.writing-comments [data-waline] .wl-logout-btn::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.writing-comments [data-waline] .wl-logout-btn:hover,
+.writing-comments [data-waline] .wl-logout-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  outline: none;
+  transform: scale(1.06);
+}
+
+.writing-comments [data-waline] .wl-login-info > .wl-login-nick {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 140ms ease;
+}
+
+.writing-comments [data-waline] .wl-login-info > .wl-login-nick:hover {
+  color: var(--accent);
+}
+
 .writing-comments [data-waline] .wl-panel {
-  margin: 0 0 28px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   border: 1.5px solid color-mix(in srgb, var(--ink-frame) 72%, transparent);
   border-radius: var(--vox-radius, 2px);
   background: var(--paper-ivory);
@@ -738,6 +858,33 @@
 }
 
 @media (max-width: 580px) {
+  .writing-comments [data-waline] .wl-comment {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .writing-comments [data-waline] .wl-login-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: auto;
+    max-width: none;
+    margin: 4px 0 0;
+    text-align: left;
+  }
+
+  .writing-comments [data-waline] .wl-avatar {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+  }
+
+  .writing-comments [data-waline] .wl-login-info > .wl-login-nick {
+    margin-top: 0;
+    font-size: 12px;
+  }
+
   .writing-comments [data-waline] .wl-header .wl-input,
   .writing-comments [data-waline] .wl-editor {
     font-size: 16px;
@@ -771,6 +918,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .writing-comments [data-waline] .wl-panel,
+  .writing-comments [data-waline] .wl-avatar,
+  .writing-comments [data-waline] .wl-logout-btn,
   .writing-comments [data-waline] .wl-cards > .wl-card-item,
   .writing-comments [data-waline] .wl-user img,
   .writing-comments [data-waline] .wl-card .wl-comment-actions button,
