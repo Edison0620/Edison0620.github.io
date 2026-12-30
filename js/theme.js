@@ -166,6 +166,11 @@
         panel.setAttribute('aria-hidden', open ? 'false' : 'true');
       };
       spine.addEventListener('click', function () { toggleReward(); });
+      document.addEventListener('click', function (event) {
+        if (rewardDrawer.classList.contains('is-open') && !rewardDrawer.contains(event.target)) {
+          toggleReward(false);
+        }
+      });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && rewardDrawer.classList.contains('is-open')) {
           toggleReward(false);

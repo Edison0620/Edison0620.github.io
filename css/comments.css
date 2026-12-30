@@ -1,6 +1,101 @@
-/* Keep Waline controls visually consistent without changing its structure or behavior. */
+/* ==========================================================================
+   Carver v2 — Waline Comments (Calm Editorial Sheet & Airy Reader Notes)
+   Visually distinct from the bold black-framed prev/next collage cards above:
+   - Minimal divider lines (pure whitespace & subtle paper tonal shifts)
+   - Editor (.wl-panel): clean, compact warm-ivory stationery sheet
+   - Reader comments (.wl-card-item): soft airy warm-paper notes with
+     type-differentiated metadata icons (location postmark, browser, OS)
+   ========================================================================== */
+
+/* ---------- Editor Panel & Controls (Crisp Sharp-Edged Stationery Sheet) ---------- */
+
+.writing-comments [data-waline] .wl-panel {
+  margin: 0 0 28px;
+  border: 1.5px solid color-mix(in srgb, var(--ink-frame) 72%, transparent);
+  border-radius: var(--vox-radius, 2px);
+  background: var(--paper-ivory);
+  box-shadow: 3px 3px 0 var(--paper-shadow-soft);
+  overflow: hidden;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.writing-comments [data-waline] .wl-panel:focus-within {
+  border-color: var(--ink-frame);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 42%, var(--paper-shadow-soft));
+}
+
+/* Soft tonal header strip — zero dashed divider line */
+.writing-comments [data-waline] .wl-header {
+  --wl-header-bg: color-mix(in srgb, var(--paper-kraft) 42%, var(--paper-ivory));
+  padding: 6px 10px;
+  border-bottom: 0;
+  background: var(--wl-header-bg);
+}
+
+.writing-comments [data-waline] .wl-header-item {
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 150ms ease;
+}
+
+.writing-comments [data-waline] .wl-header-item:focus-within {
+  border-bottom-color: var(--accent);
+}
+
+.writing-comments [data-waline] .wl-header-item:focus-within label {
+  color: var(--accent);
+}
+
+.writing-comments [data-waline] .wl-header label {
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  transition: color 150ms ease;
+}
+
+.writing-comments [data-waline] .wl-input,
+.writing-comments [data-waline] .wl-editor {
+  background: transparent;
+  border-radius: 0;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+.writing-comments [data-waline] .wl-header .wl-input {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.writing-comments [data-waline] .wl-input:focus,
+.writing-comments [data-waline] .wl-editor:focus {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Neutralize Chrome/Safari :-webkit-autofill blue background patches */
+.writing-comments [data-waline] .wl-input:-webkit-autofill,
+.writing-comments [data-waline] .wl-input:-webkit-autofill:hover,
+.writing-comments [data-waline] .wl-input:-webkit-autofill:focus,
+.writing-comments [data-waline] .wl-input:autofill {
+  -webkit-text-fill-color: var(--ink-primary);
+  caret-color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  box-shadow: 0 0 0 1000px var(--wl-header-bg) inset !important;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+/* Compact, inviting textarea height */
+.writing-comments [data-waline] .wl-editor {
+  min-height: 6.2em;
+  margin: 0;
+  padding: 12px 16px 8px;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
 .writing-comments [data-waline] .wl-actions {
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -9,53 +104,462 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
   margin: 0;
-  border-radius: 4px;
+  border-radius: 5px;
+  color: var(--ink-tertiary);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .writing-comments [data-waline] .wl-action svg,
 .writing-comments [data-waline] .wl-info button svg {
   display: block;
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .writing-comments [data-waline] .wl-action:hover {
-  background: var(--waline-bg-color-hover);
+  background: color-mix(in srgb, var(--paper-kraft) 70%, transparent);
+  color: var(--accent);
 }
 
 .writing-comments [data-waline] .wl-action:focus-visible,
 .writing-comments [data-waline] #wl-image-upload:focus-visible + label,
 .writing-comments [data-waline] .wl-comment-actions button:focus-visible,
 .writing-comments [data-waline] .wl-comment-status .wl-btn:focus-visible {
-  outline: 2px solid var(--waline-theme-color);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .writing-comments [data-waline] .wl-footer {
   align-items: center;
   gap: 8px;
+  padding: 4px 12px 10px;
 }
 
 .writing-comments [data-waline] .wl-info {
   min-width: 0;
+  gap: 8px;
+}
+
+.writing-comments [data-waline] .wl-text-number {
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.writing-comments [data-waline] .wl-btn {
+  border: 1.25px solid color-mix(in srgb, var(--ink-frame) 55%, transparent);
+  border-radius: var(--vox-radius, 2px);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.writing-comments [data-waline] .wl-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.writing-comments [data-waline] .wl-btn.primary {
+  border-color: var(--ink-frame);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--paper-shadow);
+}
+
+.writing-comments [data-waline] .wl-btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--ink-frame);
+  color: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--paper-shadow);
 }
 
 .writing-comments [data-waline] .wl-info .wl-btn {
   box-sizing: border-box;
-  min-height: 36px;
+  min-height: 32px;
+  padding: 0 14px;
 }
 
+/* ---------- Comment Count & Quiet Sort Tabs (Zero Divider Line) ---------- */
+
+.writing-comments [data-waline] .wl-meta-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin: 22px 0 12px;
+  padding: 0 4px;
+  border-bottom: 0;
+}
+
+.writing-comments [data-waline] .wl-count {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+}
+
+.writing-comments [data-waline] .wl-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+.writing-comments [data-waline] .wl-sort li {
+  margin: 0;
+  padding: 2px 0 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.3;
+  box-shadow: none;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.writing-comments [data-waline] .wl-sort li:hover {
+  color: var(--ink-primary);
+}
+
+.writing-comments [data-waline] .wl-sort li.active {
+  border-bottom-color: var(--accent);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+/* ---------- Reader Comments (Borderless Marginalia Directly on Dotted Paper) ---------- */
+
+.writing-comments [data-waline] .wl-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item {
+  position: relative;
+  margin: 0;
+  padding: 16px 4px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item + .wl-card-item {
+  border-top: 1px solid color-mix(in srgb, var(--ink-frame) 10%, transparent);
+}
+
+/* Flex column inside .wl-card so prose sits directly below author, and meta sits quietly below */
+.writing-comments [data-waline] .wl-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Tilted mini Polaroid sticker avatar — carries the paper-collage craft without boxing the whole comment */
+.writing-comments [data-waline] .wl-user {
+  margin-inline-end: 15px;
+}
+
+.writing-comments [data-waline] .wl-user img {
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  padding: 2px;
+  border: 1.5px solid var(--ink-frame);
+  border-radius: 2px;
+  background: var(--image-surface);
+  box-shadow: 2px 2px 0 var(--paper-shadow-soft);
+  transform: rotate(var(--avatar-tilt, -2.5deg));
+  transition: transform 180ms ease;
+}
+
+/* Varied hand-pasted sticker angles so adjacent avatars never tilt identically */
+.writing-comments [data-waline] .wl-cards > .wl-card-item:nth-child(7n + 1) > .wl-user img {
+  --avatar-tilt: -3.2deg;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item:nth-child(7n + 2) > .wl-user img {
+  --avatar-tilt: 2.6deg;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item:nth-child(7n + 3) > .wl-user img {
+  --avatar-tilt: -1.2deg;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item:nth-child(7n + 4) > .wl-user img {
+  --avatar-tilt: 3.5deg;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item:nth-child(7n + 5) > .wl-user img {
+  --avatar-tilt: -2.8deg;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item:nth-child(7n + 6) > .wl-user img {
+  --avatar-tilt: 1.1deg;
+}
+
+.writing-comments [data-waline] .wl-cards > .wl-card-item:nth-child(7n + 7) > .wl-user img {
+  --avatar-tilt: -0.8deg;
+}
+
+.writing-comments [data-waline] .wl-quote > .wl-card-item:nth-child(5n + 1) > .wl-user img {
+  --avatar-tilt: 2.8deg;
+}
+
+.writing-comments [data-waline] .wl-quote > .wl-card-item:nth-child(5n + 2) > .wl-user img {
+  --avatar-tilt: -3.4deg;
+}
+
+.writing-comments [data-waline] .wl-quote > .wl-card-item:nth-child(5n + 3) > .wl-user img {
+  --avatar-tilt: 1.5deg;
+}
+
+.writing-comments [data-waline] .wl-quote > .wl-card-item:nth-child(5n + 4) > .wl-user img {
+  --avatar-tilt: -1.8deg;
+}
+
+.writing-comments [data-waline] .wl-quote > .wl-card-item:nth-child(5n + 5) > .wl-user img {
+  --avatar-tilt: 3.1deg;
+}
+
+.writing-comments [data-waline] .wl-user img:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* Row 1: Author + Quiet Inline Date + Action Controls */
+.writing-comments [data-waline] .wl-head {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  line-height: 1.35;
+}
+
+.writing-comments [data-waline] .wl-nick {
+  margin-inline-end: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.writing-comments [data-waline] a.wl-nick {
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.writing-comments [data-waline] a.wl-nick:hover {
+  color: var(--accent);
+}
+
+.writing-comments [data-waline] .wl-badge {
+  margin-inline-end: 0;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.writing-comments [data-waline] .wl-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.writing-comments [data-waline] .wl-time::before {
+  content: "·";
+  margin-right: 2px;
+  opacity: 0.55;
+}
+
+/* Row 2: Comment Body — Front & Center */
+.writing-comments [data-waline] .wl-content {
+  order: 2;
+  margin: 8px 0 0;
+  padding: 0;
+  color: var(--ink-primary);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.writing-comments [data-waline] .wl-content p {
+  margin: 0 0 8px;
+}
+
+.writing-comments [data-waline] .wl-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Row 3: Type-differentiated Metadata Footer — separated by pure whitespace (zero dashed line) */
+.writing-comments [data-waline] .wl-meta {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: 0;
+  line-height: 1.3;
+}
+
+.writing-comments [data-waline] .wl-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.writing-comments [data-waline] .wl-meta > span::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  opacity: 0.78;
+}
+
+/* Location (.wl-addr): subtle warm terracotta postmark pill with map-pin icon */
+.writing-comments [data-waline] .wl-meta > .wl-addr {
+  padding: 1px 7px 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  color: color-mix(in srgb, var(--accent) 72%, var(--ink-secondary));
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-addr::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+
+/* Browser (.wl-browser): quiet borderless slate-teal icon (auto-matched via data-value) */
+.writing-comments [data-waline] .wl-meta > .wl-browser {
+  color: color-mix(in srgb, var(--accent-teal, #20636e) 42%, var(--ink-tertiary));
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-browser::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-browser[data-value*="chrome" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cline x1='21.17' y1='8' x2='12' y2='8'/%3E%3Cline x1='3.95' y1='6.06' x2='8.54' y2='14'/%3E%3Cline x1='10.88' y1='21.94' x2='15.46' y2='14'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cline x1='21.17' y1='8' x2='12' y2='8'/%3E%3Cline x1='3.95' y1='6.06' x2='8.54' y2='14'/%3E%3Cline x1='10.88' y1='21.94' x2='15.46' y2='14'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-browser[data-value*="safari" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-browser[data-value*="firefox" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2c2.5 2 4 4.2 4 7a4 4 0 1 1-8 0c0-1.5.5-2.8 1.4-4C6.5 6.5 4 9.5 4 13a8 8 0 0 0 16 0c0-4.8-3.2-9-8-11Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2c2.5 2 4 4.2 4 7a4 4 0 1 1-8 0c0-1.5.5-2.8 1.4-4C6.5 6.5 4 9.5 4 13a8 8 0 0 0 16 0c0-4.8-3.2-9-8-11Z'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-browser[data-value*="edge" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 0-4.2 7.6'/%3E%3Cpath d='M3.5 13h17'/%3E%3Cpath d='M12 13a5 5 0 0 1 4.5-4.5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 0-4.2 7.6'/%3E%3Cpath d='M3.5 13h17'/%3E%3Cpath d='M12 13a5 5 0 0 1 4.5-4.5'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-browser[data-value*="wechat" i]::before,
+.writing-comments [data-waline] .wl-meta > .wl-browser[data-value*="micromessenger" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z'/%3E%3C/svg%3E");
+}
+
+/* OS (.wl-os): quiet borderless icon (auto-matched via data-value) */
+.writing-comments [data-waline] .wl-meta > .wl-os {
+  color: var(--ink-tertiary);
+  opacity: 0.85;
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-os::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3Cpath d='M8 21h8'/%3E%3Cpath d='M12 17v4'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3Cpath d='M8 21h8'/%3E%3Cpath d='M12 17v4'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-os[data-value*="win" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M3 5.5 10.8 4.4v7.1H3V5.5Zm9.2-1.3L21 3v8.5h-8.8V4.2ZM3 12.8h7.8v7L3 18.7v-5.9Zm9.2 0H21V21l-8.8-1.2v-7Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M3 5.5 10.8 4.4v7.1H3V5.5Zm9.2-1.3L21 3v8.5h-8.8V4.2ZM3 12.8h7.8v7L3 18.7v-5.9Zm9.2 0H21V21l-8.8-1.2v-7Z'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-os[data-value*="mac" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M16.5 2.5c-.9.1-2 .6-2.6 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2.1-.5 2.7-1.3.6-.8 1-1.9.8-3ZM19.7 16.4c-.5 1.1-.8 1.6-1.4 2.5-.9 1.3-2.1 2.9-3.6 2.9-1.4 0-1.8-.9-3.6-.9s-2.2.9-3.6.9c-1.5 0-2.6-1.5-3.5-2.8-2.4-3.6-2.7-7.8-1.2-10.1 1.1-1.6 2.7-2.6 4.4-2.6 1.6 0 2.7.9 4 .9 1.3 0 2.1-.9 4-.9 1.5 0 3 .8 4.1 2.2-3.6 2-3 7.1.4 7.9Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M16.5 2.5c-.9.1-2 .6-2.6 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2.1-.5 2.7-1.3.6-.8 1-1.9.8-3ZM19.7 16.4c-.5 1.1-.8 1.6-1.4 2.5-.9 1.3-2.1 2.9-3.6 2.9-1.4 0-1.8-.9-3.6-.9s-2.2.9-3.6.9c-1.5 0-2.6-1.5-3.5-2.8-2.4-3.6-2.7-7.8-1.2-10.1 1.1-1.6 2.7-2.6 4.4-2.6 1.6 0 2.7.9 4 .9 1.3 0 2.1-.9 4-.9 1.5 0 3 .8 4.1 2.2-3.6 2-3 7.1.4 7.9Z'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-os[data-value*="ios" i]::before,
+.writing-comments [data-waline] .wl-meta > .wl-os[data-value*="ipad" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='2' width='14' height='20' rx='2.5'/%3E%3Cline x1='12' y1='18' x2='12.01' y2='18'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='2' width='14' height='20' rx='2.5'/%3E%3Cline x1='12' y1='18' x2='12.01' y2='18'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-os[data-value*="android" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 16v-2a7 7 0 0 1 14 0v2H5Z'/%3E%3Cpath d='m8 8-1.5-2.5'/%3E%3Cpath d='m16 8 1.5-2.5'/%3E%3Ccircle cx='9.5' cy='12.5' r='.7' fill='%23000'/%3E%3Ccircle cx='14.5' cy='12.5' r='.7' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 16v-2a7 7 0 0 1 14 0v2H5Z'/%3E%3Cpath d='m8 8-1.5-2.5'/%3E%3Cpath d='m16 8 1.5-2.5'/%3E%3Ccircle cx='9.5' cy='12.5' r='.7' fill='%23000'/%3E%3Ccircle cx='14.5' cy='12.5' r='.7' fill='%23000'/%3E%3C/svg%3E");
+}
+
+.writing-comments [data-waline] .wl-meta > .wl-os[data-value*="linux" i]::before,
+.writing-comments [data-waline] .wl-meta > .wl-os[data-value*="ubuntu" i]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E");
+}
+
+/* Interactive Action Controls — soft pills, distinct from passive metadata */
 .writing-comments [data-waline] .wl-card .wl-comment-actions {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 4px;
   align-items: center;
   justify-content: flex-end;
+  margin-left: auto;
 }
 
 .writing-comments [data-waline] .wl-card .wl-comment-actions button {
@@ -63,71 +567,215 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-width: 32px;
-  min-height: 32px;
-  padding: 6px;
-  border-radius: 4px;
-  font: inherit;
+  gap: 4px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-tertiary);
+  font: 500 11.5px/1 var(--font-mono);
+  box-shadow: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.writing-comments [data-waline] .wl-card .wl-comment-actions button:hover {
-  background: var(--waline-bg-color-hover);
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-like svg {
+  color: color-mix(in srgb, var(--accent) 62%, var(--ink-tertiary));
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-like:hover,
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-like.active {
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-like:hover svg,
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-like.active svg {
+  color: var(--accent);
+  transform: scale(1.1);
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-reply:hover {
+  border-color: var(--hairline);
+  background: color-mix(in srgb, var(--paper-kraft) 55%, transparent);
+  color: var(--ink-primary);
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-reply::after {
+  content: "回复";
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-edit:hover,
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-delete:hover,
+.writing-comments [data-waline] .wl-card .wl-comment-actions .wl-delete:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
 }
 
 .writing-comments [data-waline] .wl-card .wl-comment-actions button svg {
   display: block;
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 13.5px;
+  height: 13.5px;
 }
 
-.writing-comments [data-waline] .wl-card .wl-delete {
-  color: var(--waline-warning-color);
-}
-
-.writing-comments [data-waline] .wl-card .wl-delete:hover,
-.writing-comments [data-waline] .wl-card .wl-delete:focus-visible {
-  color: var(--waline-theme-color);
-}
-
+/* Row 4: Understated Admin Moderation Bar */
 .writing-comments [data-waline] .wl-card .wl-admin-actions {
+  order: 4;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
   justify-content: flex-end;
+  margin-top: 10px;
 }
 
 .writing-comments [data-waline] .wl-card .wl-comment-status {
   display: inline-flex;
   margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: none;
 }
 
 .writing-comments [data-waline] .wl-card .wl-comment-status .wl-btn {
   box-sizing: border-box;
-  min-height: 32px;
+  min-height: 26px;
+  margin: 0;
+  padding: 0 9px;
+  border: 0;
+  border-right: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-status .wl-btn:last-child {
+  border-right: 0;
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-status .wl-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--paper-kraft) 55%, transparent);
+  color: var(--accent);
+}
+
+.writing-comments [data-waline] .wl-card .wl-comment-status .wl-btn:disabled {
+  opacity: 1;
+  background: color-mix(in srgb, var(--ink-primary) 10%, transparent);
+  color: var(--ink-primary);
+  font-weight: 700;
+  cursor: default;
+}
+
+/* Row 5: Nested Reply Threads — clean left accent margin rail directly on paper */
+.writing-comments [data-waline] .wl-quote {
+  order: 5;
+  margin: 14px 0 0;
+  padding: 0 0 0 14px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.writing-comments [data-waline] .wl-quote .wl-card-item {
+  margin-top: 10px;
+  padding: 4px 0 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Empty state & Muted Waline Footer */
+.writing-comments [data-waline] .wl-empty {
+  padding: 20px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.writing-comments [data-waline] .wl-operation,
+.writing-comments [data-waline] .wl-power {
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.writing-comments [data-waline] .wl-power a {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.writing-comments [data-waline] .wl-power a:hover {
+  color: var(--accent);
+}
+
+/* Desaturate bright orange RSS icon by default; restore on hover */
+.writing-comments [data-waline] .wl-rss {
+  color: var(--ink-tertiary);
+  filter: grayscale(1);
+  opacity: 0.5;
+  transition: filter 160ms ease, opacity 160ms ease, color 160ms ease;
+}
+
+.writing-comments [data-waline] .wl-rss:hover {
+  filter: none;
+  opacity: 1;
+  color: var(--accent);
 }
 
 @media (max-width: 580px) {
+  .writing-comments [data-waline] .wl-header .wl-input,
+  .writing-comments [data-waline] .wl-editor {
+    font-size: 16px;
+  }
+
   .writing-comments [data-waline] .wl-footer {
-    margin-inline: 0.5em;
+    margin-inline: 0.25em;
   }
 
   .writing-comments [data-waline] .wl-actions {
     flex: 1 1 100%;
   }
 
-  .writing-comments [data-waline] .wl-info {
-    flex: 1 1 100%;
-    justify-content: space-between;
+  .writing-comments [data-waline] .wl-cards > .wl-card-item {
+    padding: 14px 14px 12px;
   }
 
-  .writing-comments [data-waline] .wl-info button {
-    margin-inline-start: auto;
+  .writing-comments [data-waline] .wl-user {
+    margin-inline-end: 10px;
   }
 
-  .writing-comments [data-waline] .wl-card .wl-comment-actions {
-    max-width: 100%;
+  .writing-comments [data-waline] .wl-user img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .writing-comments [data-waline] .wl-card .wl-admin-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-comments [data-waline] .wl-panel,
+  .writing-comments [data-waline] .wl-cards > .wl-card-item,
+  .writing-comments [data-waline] .wl-user img,
+  .writing-comments [data-waline] .wl-card .wl-comment-actions button,
+  .writing-comments [data-waline] .wl-card .wl-comment-actions .wl-like svg {
+    transform: none !important;
+    transition: none;
   }
 }
