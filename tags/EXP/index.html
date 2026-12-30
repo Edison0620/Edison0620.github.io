@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme-edition="carver-v2">
 <head>
   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EXP 相关文章 | 壹拾肆</title>
 <meta name="description" content="浏览壹拾肆关于 EXP 的文章与笔记。">
-<meta name="theme-color" content="#f9f9f7">
+<meta name="theme-color" content="#f3ede0">
 <meta name="color-scheme" content="light dark">
 <script>
   (function () {
@@ -29,7 +29,7 @@
     }
     document.documentElement.setAttribute('data-theme', selected);
     document.documentElement.style.colorScheme = selected;
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', selected === 'dark' ? '#101311' : '#f9f9f7');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', selected === 'dark' ? '#141311' : '#f3ede0');
     var accent = 'orange';
     try {
       var storedAccent = localStorage.getItem('carver-accent');
@@ -133,7 +133,8 @@
     }
   } catch (error) {}
 </script>
-<link rel="stylesheet" href="/css/main.css?v=291d339b4f73">
+<link rel="stylesheet" href="/css/main.css?v=c9d9221547f9">
+<link rel="stylesheet" href="/css/vox-collage.css?v=c9d9221547f9">
 
 
 
@@ -234,9 +235,10 @@
     </div>
     <p class="project-desc">使用 GitHub 很久，除了无脑 star、fork 大神们的仓库、输出一些学习代码以外，对于 GitHub 本身的贡献似乎寥寥。Arctic Code Vault Contributor 的勋章我受之有愧。如果你也有和我类似的想法，那么，是时候可以尝试一下维护一个自己的开源库了。 维护一个开源库，听起来很简单，但是真正要开始动手，似乎…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#01</span>
       <span>阅读约 6 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>笔记</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #GitHub</span>
+      <span class="project-meta__cat">笔记</span>
+      <span class="project-meta__tags">#EXP #GitHub</span>
     </div>
   </a>
   
@@ -247,9 +249,10 @@
     </div>
     <p class="project-desc">陆陆续续的剪了不少视频，在过程中也有一点收获，遂做个笔记，也做分享。 剪辑软件的选择 随着短视频和自媒体的兴起，市面上陆陆续续的涌现出很多面向不同用户群体的视频软件，有的偏向使用简易，有的偏向特色功能。抛开移动端的 App，在 PC 端上剪辑视频有以下一些主流选择： 视频编辑软件 最适合于 运动追踪 多相机 3D编辑 360° VR XA…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#02</span>
       <span>阅读约 4 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>工具</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #视频剪辑</span>
+      <span class="project-meta__cat">工具</span>
+      <span class="project-meta__tags">#EXP #视频剪辑</span>
     </div>
   </a>
   
@@ -260,9 +263,10 @@
     </div>
     <p class="project-desc">一、背景 迭代项目的时候碰到一个问题， 原因是负责的内容有一项是封装各大 AI 开放平台的 SDK 集成到一个 SDK 里，然后输出统一的接口，目的是为了可以在不同的 AI 中快速切换并使用。但由于之前输出给了兄弟公司使用，他们在一个音乐 SDK 中用语音 SDK 实现语音点歌的功能。然后当我的主应用同时使用两个 SDK 时，由于音乐 S…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#03</span>
       <span>阅读约 3 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>笔记</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #iOS</span>
+      <span class="project-meta__cat">笔记</span>
+      <span class="project-meta__tags">#EXP #iOS</span>
     </div>
   </a>
   
@@ -273,9 +277,10 @@
     </div>
     <p class="project-desc">最近在项目中使用了 Git Submodule 的功能，好处是如果是自己开发的封装库，比较方便调试，push 时可以同时上传项目和库的修改，别人通过主仓库地址下载工程的时候速度也会快上一些。 Git Submodule 的使用可以通过终端命令来操作（Git Submoudle 使用完整教程），或者通过 Git 第三方可视化客户端直接操作。…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#04</span>
       <span>阅读约 2 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>笔记</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #Git</span>
+      <span class="project-meta__cat">笔记</span>
+      <span class="project-meta__tags">#EXP #Git</span>
     </div>
   </a>
   
@@ -286,9 +291,10 @@
     </div>
     <p class="project-desc">在调试一个项目中包含库工程的工程时发现，平常在代码视图左侧点击添加断点调试，忽然发现不起作用了，然后尝试使用了一些不同的方法去解决，虽然最后仍然是通过开关机，重启 Xcode 的方式解决问题的，但那些尝试也在过程中期起到了排除问题的作用，记录一下其中用到的符号断点的用法。 一、介绍 Symbolic Breakpoint 为符号断点，可以…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#05</span>
       <span>阅读约 2 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>笔记</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #iOS</span>
+      <span class="project-meta__cat">笔记</span>
+      <span class="project-meta__tags">#EXP #iOS</span>
     </div>
   </a>
   
@@ -299,9 +305,10 @@
     </div>
     <p class="project-desc">前一阵子公司网站的访问出了一点问题，每次访问的时候都会弹出一个警告页面，类似于这种 由于之前也没碰过这种问题，只能简单粗暴的归纳出两个方向： １.可能是域名原因 ２.可能是服务器原因 后来问题已经解决的时候看网上分享的资料知道还有一种可能就是，网站本身没问题，之所以出现这个警告页面是因为被运营商 HTTP 或 DNS 劫持了。 这里刷一条…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#06</span>
       <span>阅读约 3 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>笔记</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #domain name</span>
+      <span class="project-meta__cat">笔记</span>
+      <span class="project-meta__tags">#EXP #domain name</span>
     </div>
   </a>
   
@@ -312,9 +319,10 @@
     </div>
     <p class="project-desc">最近感觉到开发的技术提升缓慢，意识到自己可能进入了一个不上不下的瓶颈期。虽然在公司内部也一直有技术学习小组，但切实落于自身的总好像隔靴挠痒，不能很精确发现自己的不足，和如何针对这种不足去改正。为了下一阶段的继续提升，我觉得有必要总结一下自己学习到的内容，和规划一下未来的技术提升方向。 工作上主要使用的 Swift 和 OC，已经基本掌握的…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#07</span>
       <span>阅读约 3 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>笔记</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #iOS</span>
+      <span class="project-meta__cat">笔记</span>
+      <span class="project-meta__tags">#EXP #iOS</span>
     </div>
   </a>
   
@@ -325,9 +333,10 @@
     </div>
     <p class="project-desc">* 偶尔在知乎、少数派或其他社区资讯网站上看文章，会发现有的文章看起来很舒服，有的感觉怪怪的，变扭。细究之下，大概就是排版的原因。那么如何学习好的排版呢，再细究，发现里面的学问也有不少，如何分段落，如何引用图片，以及句子段落本身的排版。刻意去看了下中文文案排版指北，这里介绍了一些中文文案，中英文排版约定俗成的标准，而且许多网站也都引入了这…</p>
     <div class="project-meta">
+      <span class="project-meta__index">#08</span>
       <span>阅读约 3 分钟</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>笔记</span>
-      <span class="project-meta__sep" aria-hidden="true">·</span><span>#EXP #Other</span>
+      <span class="project-meta__cat">笔记</span>
+      <span class="project-meta__tags">#EXP #Other</span>
     </div>
   </a>
   
@@ -454,16 +463,16 @@
 
   <button class="back-to-top" id="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"></path><path d="m6 10 6-6 6 6"></path></svg></button>
   
-  <script src="/js/chatra.js?v=291d339b4f73" defer></script>
+  <script src="/js/chatra.js?v=c9d9221547f9" defer></script>
   
   
-  <script src="/js/liquid-theme-shape.js?v=291d339b4f73" defer></script>
-  <script src="/js/liquid-theme.js?v=291d339b4f73" defer></script>
+  <script src="/js/liquid-theme-shape.js?v=c9d9221547f9" defer></script>
+  <script src="/js/liquid-theme.js?v=c9d9221547f9" defer></script>
   
-  <script src="/js/handwriting-fonts.js?v=291d339b4f73" data-font-stylesheet="/css/handwriting-fonts.css?v=291d339b4f73" defer></script>
-  <script src="/js/theme.js?v=291d339b4f73" defer></script>
-  <script src="/js/context-menu.js?v=291d339b4f73" defer></script>
-  <script src="/js/search.js?v=291d339b4f73" defer></script>
+  <script src="/js/handwriting-fonts.js?v=c9d9221547f9" data-font-stylesheet="/css/handwriting-fonts.css?v=c9d9221547f9" defer></script>
+  <script src="/js/theme.js?v=c9d9221547f9" defer></script>
+  <script src="/js/context-menu.js?v=c9d9221547f9" defer></script>
+  <script src="/js/search.js?v=c9d9221547f9" defer></script>
   
   
   
@@ -473,7 +482,7 @@
   
   <script src="/js/clawd-effects.js?v=touch-drag-1" defer></script>
   
-  <script src="/js/chubi-widget-loader.js?v=291d339b4f73" defer></script>
+  <script src="/js/chubi-widget-loader.js?v=c9d9221547f9" defer></script>
   
   <script>if (location.hostname === "www.kaaaaai.cn") { var s = document.createElement('script'); s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js'; s.async = true; document.body.appendChild(s); }</script>
   

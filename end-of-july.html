@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme-edition="carver-v2">
 <head>
   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>七月末 | 壹拾肆</title>
 <meta name="description" content="其实这个月和以往的任何一个月也没多大差别，他想记录的原因在敲下第一个字母的时候就忘记了，不过既然已经开始，也就无所谓为什么开始为什么结束了。">
-<meta name="theme-color" content="#f9f9f7">
+<meta name="theme-color" content="#f3ede0">
 <meta name="color-scheme" content="light dark">
 <script>
   (function () {
@@ -29,7 +29,7 @@
     }
     document.documentElement.setAttribute('data-theme', selected);
     document.documentElement.style.colorScheme = selected;
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', selected === 'dark' ? '#101311' : '#f9f9f7');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', selected === 'dark' ? '#141311' : '#f3ede0');
     var accent = 'orange';
     try {
       var storedAccent = localStorage.getItem('carver-accent');
@@ -137,7 +137,8 @@
     }
   } catch (error) {}
 </script>
-<link rel="stylesheet" href="/css/main.css?v=291d339b4f73">
+<link rel="stylesheet" href="/css/main.css?v=c9d9221547f9">
+<link rel="stylesheet" href="/css/vox-collage.css?v=c9d9221547f9">
 
 
 
@@ -230,6 +231,7 @@
   </div>
   <article class="writing-article">
   <header class="writing-header">
+    <span class="vox-tape vox-tape--post" aria-hidden="true"></span>
     <h1 class="writing-title" style="view-transition-name: post-title">七月末</h1>
     <div class="writing-meta">
       <span>2017 年 7 月 31 日</span>
@@ -254,6 +256,7 @@
       
     </div>
     
+    <svg class="vox-tear vox-tear--post" viewBox="0 0 800 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L800,0 L800,7 L772,13 L746,6 L716,12 L688,5 L658,14 L630,6 L600,12 L572,5 L540,14 L512,7 L482,13 L454,5 L422,13 L394,6 L364,14 L334,5 L306,12 L276,6 L246,14 L218,5 L188,13 L158,6 L128,13 L98,6 L68,14 L40,6 L16,12 L0,8 Z"/></svg>
   </header>
   <aside class="toc-rail" data-toc-rail hidden>
   <button
@@ -283,29 +286,47 @@
 </div>
   </article>
   
-  <nav class="post-nav">
-    
-    <a class="post-nav__item post-nav__item--prev" href="/evolution.html" aria-label="上一篇：进化">
-      <span class="post-nav__label" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"></path><path d="M8 12h12"></path></svg></span>
-      <span class="post-nav__title">进化</span>
-    </a>
-    
-    
-    <a class="post-nav__item post-nav__item--next" href="/unreasonable-guess.html" aria-label="下一篇：无理猜想">
-      <span class="post-nav__label" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"></path><path d="m10 6 6 6-6 6"></path></svg></span>
-      <span class="post-nav__title">无理猜想</span>
-    </a>
-    
-  </nav>
   
-  
-  <details class="writing-reward" data-clawd-ignore>
-    <summary>请我喝杯咖啡 <span aria-hidden="true">↗</span></summary>
-    <div class="writing-reward__content">
-      <img src="https://s2.loli.net/2022/07/02/Gce8a5QAqrZ3X9R.gif" alt="微信打赏二维码" loading="lazy" width="144" height="144">
-      <span class="writing-reward__caption">微信</span>
+  <section class="writing-footer-band writing-footer-band--paired" aria-label="延伸阅读与打赏">
+    
+    <div class="writing-reward writing-reward--ticket" data-reward-drawer data-clawd-ignore>
+      <div class="writing-reward__card">
+        <button
+          class="writing-reward__spine"
+          type="button"
+          aria-expanded="false"
+          aria-controls="writing-reward-panel"
+          aria-label="请我喝杯咖啡"
+        >
+          <span class="writing-reward__spine-text">请我喝杯咖啡</span>
+          <span class="writing-reward__spine-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="writing-reward__panel" id="writing-reward-panel" aria-hidden="true">
+          <div class="writing-reward__panel-inner">
+            <img src="https://s2.loli.net/2022/07/02/Gce8a5QAqrZ3X9R.gif" alt="微信打赏二维码" loading="lazy" width="116" height="116">
+            <span class="writing-reward__caption">微信扫码</span>
+          </div>
+        </div>
+      </div>
     </div>
-  </details>
+    
+    
+    <nav class="post-nav post-nav--pair" aria-label="文章导航">
+      
+      <a class="post-nav__item post-nav__item--prev" href="/evolution.html" aria-label="上一篇：进化">
+        <span class="post-nav__label" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"></path><path d="M8 12h12"></path></svg></span>
+        <span class="post-nav__title">进化</span>
+      </a>
+      
+      
+      <a class="post-nav__item post-nav__item--next" href="/unreasonable-guess.html" aria-label="下一篇：无理猜想">
+        <span class="post-nav__label" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"></path><path d="m10 6 6 6-6 6"></path></svg></span>
+        <span class="post-nav__title">无理猜想</span>
+      </a>
+      
+    </nav>
+    
+  </section>
   
   
 <section class="writing-comments" aria-label="评论" data-clawd-ignore>
@@ -433,17 +454,17 @@
 
   <button class="back-to-top" id="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"></path><path d="m6 10 6-6 6 6"></path></svg></button>
   
-  <script src="/js/chatra.js?v=291d339b4f73" defer></script>
+  <script src="/js/chatra.js?v=c9d9221547f9" defer></script>
   
   
-  <script src="/js/liquid-theme-shape.js?v=291d339b4f73" defer></script>
-  <script src="/js/liquid-theme.js?v=291d339b4f73" defer></script>
+  <script src="/js/liquid-theme-shape.js?v=c9d9221547f9" defer></script>
+  <script src="/js/liquid-theme.js?v=c9d9221547f9" defer></script>
   
-  <script src="/js/handwriting-fonts.js?v=291d339b4f73" data-font-stylesheet="/css/handwriting-fonts.css?v=291d339b4f73" defer></script>
-  <script src="/js/theme.js?v=291d339b4f73" defer></script>
-  <script src="/js/context-menu.js?v=291d339b4f73" defer></script>
-  <script src="/js/search.js?v=291d339b4f73" defer></script>
-  <script src="/js/toc.js?v=291d339b4f73" defer></script>
+  <script src="/js/handwriting-fonts.js?v=c9d9221547f9" data-font-stylesheet="/css/handwriting-fonts.css?v=c9d9221547f9" defer></script>
+  <script src="/js/theme.js?v=c9d9221547f9" defer></script>
+  <script src="/js/context-menu.js?v=c9d9221547f9" defer></script>
+  <script src="/js/search.js?v=c9d9221547f9" defer></script>
+  <script src="/js/toc.js?v=c9d9221547f9" defer></script>
   
   
   
@@ -452,7 +473,7 @@
   
   <script src="/js/clawd-effects.js?v=touch-drag-1" defer></script>
   
-  <script src="/js/chubi-widget-loader.js?v=291d339b4f73" defer></script>
+  <script src="/js/chubi-widget-loader.js?v=c9d9221547f9" defer></script>
   
   <script>if (location.hostname === "www.kaaaaai.cn") { var s = document.createElement('script'); s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js'; s.async = true; document.body.appendChild(s); }</script>
   
@@ -461,13 +482,13 @@
   
   
   <script
-    src="/js/comments.js?v=291d339b4f73"
+    src="/js/comments.js?v=c9d9221547f9"
     data-server-url="https://comments.kaaaaai.cn"
     data-path="/end-of-july.html"
     data-placeholder="请文明评论呀"
     data-waline-module="https://unpkg.com/@waline/client@v3/dist/waline.js"
     data-waline-stylesheet="https://unpkg.com/@waline/client@v3/dist/waline.css"
-    data-comments-stylesheet="/css/comments.css?v=291d339b4f73"
+    data-comments-stylesheet="/css/comments.css?v=c9d9221547f9"
     defer></script>
   
 </body>

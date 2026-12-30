@@ -153,41 +153,65 @@
     scroller.appendChild(t);
   });
 
-  // Keep the native details control while easing the space occupied by the QR code.
-  var reward = document.querySelector('.writing-reward');
-  if (reward && !reduceMotion && reward.animate) {
-    var rewardSummary = reward.querySelector('summary');
-    var rewardContent = reward.querySelector('.writing-reward__content');
-    var rewardAnimation = null;
-    var rewardExpanded = reward.open;
-
-    rewardSummary.addEventListener('click', function (event) {
-      event.preventDefault();
-      var from = reward.getBoundingClientRect().height;
-      if (rewardAnimation) rewardAnimation.cancel();
-      rewardAnimation = null;
-      reward.style.height = from + 'px';
-      reward.style.overflow = 'hidden';
-
-      rewardExpanded = !rewardExpanded;
-      if (rewardExpanded) reward.open = true;
-      var border = reward.offsetHeight - reward.clientHeight;
-      var to = rewardSummary.offsetHeight + border + (rewardExpanded ? rewardContent.scrollHeight : 0);
-      var animation = reward.animate(
-        [{ height: from + 'px' }, { height: to + 'px' }],
-        { duration: 260, easing: 'ease-out', fill: 'forwards' }
-      );
-      rewardAnimation = animation;
-      animation.onfinish = function () {
-        if (rewardAnimation !== animation) return;
-        reward.style.height = to + 'px';
-        animation.cancel();
-        rewardAnimation = null;
-        if (!rewardExpanded) reward.open = false;
-        reward.style.height = '';
-        reward.style.overflow = '';
+  // Fixed-height vertical ticket stub that slides open horizontally to the right with zero jitter.
+  var rewardDrawer = document.querySelector('[data-reward-drawer]');
+  if (rewardDrawer) {
+    var spine = rewardDrawer.querySelector('.writing-reward__spine');
+    var panel = rewardDrawer.querySelector('.writing-reward__panel');
+    if (spine && panel) {
+      var toggleReward = function (nextOpen) {
+        var open = typeof nextOpen === 'boolean' ? nextOpen : !rewardDrawer.classList.contains('is-open');
+        rewardDrawer.classList.toggle('is-open', open);
+        spine.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
       };
-    });
+      spine.addEventListener('click', function () { toggleReward(); });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && rewardDrawer.classList.contains('is-open')) {
+          toggleReward(false);
+          spine.focus();
+        }
+      });
+    }
+  } else {
+    // Fallback for native <details> reward widget.
+    var reward = document.querySelector('.writing-reward');
+    if (reward && !reduceMotion && reward.animate) {
+      var rewardSummary = reward.querySelector('summary');
+      var rewardContent = reward.querySelector('.writing-reward__content');
+      if (rewardSummary && rewardContent) {
+        var rewardAnimation = null;
+        var rewardExpanded = reward.open;
+
+        rewardSummary.addEventListener('click', function (event) {
+          event.preventDefault();
+          var from = reward.getBoundingClientRect().height;
+          if (rewardAnimation) rewardAnimation.cancel();
+          rewardAnimation = null;
+          reward.style.height = from + 'px';
+          reward.style.overflow = 'hidden';
+
+          rewardExpanded = !rewardExpanded;
+          if (rewardExpanded) reward.open = true;
+          var border = reward.offsetHeight - reward.clientHeight;
+          var to = rewardSummary.offsetHeight + border + (rewardExpanded ? rewardContent.scrollHeight : 0);
+          var animation = reward.animate(
+            [{ height: from + 'px' }, { height: to + 'px' }],
+            { duration: 260, easing: 'ease-out', fill: 'forwards' }
+          );
+          rewardAnimation = animation;
+          animation.onfinish = function () {
+            if (rewardAnimation !== animation) return;
+            reward.style.height = to + 'px';
+            animation.cancel();
+            rewardAnimation = null;
+            if (!rewardExpanded) reward.open = false;
+            reward.style.height = '';
+            reward.style.overflow = '';
+          };
+        });
+      }
+    }
   }
 
   // Article utilities use the rendered content, so no extra library is needed.
@@ -368,10 +392,10 @@
     var updateStickyHeader = function () {
       stickyTicking = false;
       var currentY = Math.max(0, window.scrollY);
-      var stuck = currentY > 4;
+      var stuck = currentY > 12;
       stickyHeader.classList.toggle('is-stuck', stuck);
 
-      if (currentY <= 4) {
+      if (currentY <= 12) {
         scrollDir = 'up';
         scrollAnchorY = currentY;
       } else if (currentY > lastScrollY) {
